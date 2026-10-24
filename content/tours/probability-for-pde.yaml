@@ -1,0 +1,623 @@
+# Guided tour. Format: docs/FORMAT.md ("Tours"). Bibliography also feeds scripts/mine-literature.mjs.
+title: Probability for the PDE analyst
+subtitle: Distributions, Markov chains and stochastic processes, read through generators, Kolmogorov equations and their applications
+intro: |
+  A review of the probability a PDE and mean-field-games specialist keeps needing, organized around one idea:
+  **every Markov process has a generator, and the generator turns probabilistic questions into equations.**
+  Expectations solve backward (elliptic or parabolic) equations, laws solve forward Fokker–Planck or master
+  equations, hitting probabilities are harmonic functions, mixing rates are Poincaré constants, and large
+  deviations are Hamilton–Jacobi equations.
+
+  The chapters build up in order:
+  1. **Distributions:** the common laws and their transforms.
+  2. **Limit theorems:** the three scales of a sum.
+  3. **Markov chains:** the discrete version of the whole theory, where every PDE idea has an exact,
+     elementary counterpart.
+  4. **Continuous-time processes:** Poisson, Brownian, Itô, Ornstein–Uhlenbeck and Lévy.
+  5. **Probability meets PDE:** the representation formulas, Girsanov, functional inequalities and
+     mean-field limits.
+  6. **Applications:** genetics, finance, filtering, cancer evolution and generative models.
+
+  Each note states theorems with their hypotheses and checks its formulas. The **Timeline** tab lists the
+  founding papers.
+chapters:
+  - id: distributions
+    title: Common distributions
+    intro: |
+      A working toolkit of the distributions that keep coming back: counting laws (Poisson, negative binomial),
+      waiting times (exponential, gamma), the Gaussian, laws on proportions (beta, Dirichlet) and heavy-tailed
+      and stable laws. Each note gives the basic facts in a table, then the relations between laws (limits,
+      mixtures, sums, conjugacy) and the PDE behind them where there is one: the Gaussian as the heat kernel,
+      stable laws and the fractional Laplacian, branching-process pgfs solving a first-order transport equation,
+      stationary laws as zero-flux solutions of Fokker–Planck. The last two notes are about structure: transforms,
+      which turn sums and branching into algebra, and exponential families, where one convex function (the
+      log-partition) yields moments, MLEs, conjugate priors, maximum entropy and the Gibbs variational principle.
+    stops:
+      - note: bernoulli-binomial-poisson
+        why: The counting laws, the law of rare events with Le Cam's bound, thinning, and the Poisson as the dispersion benchmark.
+      - note: geometric-negative-binomial
+        why: Waiting times and memorylessness, then the negative binomial as the overdispersed count (gamma–Poisson mixture, birth–death stationary laws).
+      - note: exponential-gamma-chi-square
+        why: Competing exponentials drive every continuous-time Markov chain; the resolvent is evaluation at an exponential time; CIR has a gamma stationary law.
+      - note: gaussian-distribution
+        why: Schur-complement conditioning, Stein's lemma and the heat kernel, the algebra under Kalman filtering, GPs and diffusion models.
+      - note: beta-dirichlet-uniform
+        why: Order statistics, conjugacy, the Pólya urn as Bayesian updating, and Wright–Fisher's beta stationary law.
+      - note: heavy-tailed-and-stable-laws
+        why: How power laws arise, the generalized CLT, and the fractional Laplacian with the Cauchy case as harmonic extension.
+      - note: generating-functions-and-characteristic-functions
+        why: Uniqueness and Lévy continuity, then branching processes as pgf iteration and, in continuous time, a first-order PDE.
+      - note: exponential-families-and-maximum-entropy
+        why: The log-partition function ties together MLE, conjugacy, maximum entropy and the Gibbs variational principle behind Fokker–Planck as a gradient flow.
+  - id: limit-theorems
+    title: Sums of many random variables
+    intro: |
+      Sums of many independent random variables can be read at three scales. At scale $n$ the law of large
+      numbers says the average converges. At scale $\sqrt n$ the central limit theorem gives Gaussian
+      fluctuations: the heat semigroup appearing as a limit of many small steps. Deviations of order one are
+      exponentially rare, and large deviations theory gives their rate as a Legendre transform. Concentration
+      inequalities give non-asymptotic versions of all three. The PDE reader will recognize the tools:
+      log-Sobolev inequalities drive concentration, and Hamilton–Jacobi equations with the log-mgf as
+      Hamiltonian govern large deviations.
+    stops:
+      - note: laws-of-large-numbers-and-clt
+        why: Modes of convergence, the LLN and CLT with sharp hypotheses, and the CLT as a heat-semigroup limit.
+      - note: concentration-inequalities
+        why: Non-asymptotic tails from the Laplace transform, ending with Herbst's argument from log-Sobolev.
+      - note: large-deviations-cramer-sanov
+        why: Exponential rates as Legendre transforms; the log-mgf is the Hamiltonian of a Hopf–Cole/HJ limit.
+  - id: markov-chains
+    title: Markov chains
+    intro: |
+      A Markov chain is the simplest stochastic process with real structure, and nearly every idea from
+      parabolic and elliptic PDE has an exact discrete counterpart: $P - I$ is a generator, hitting
+      probabilities solve a Dirichlet problem with its maximum principle, the law evolves by a discrete
+      Fokker–Planck (master) equation, detailed balance is self-adjointness in $L^2(\pi)$, and the spectral gap is
+      a Poincaré constant. The chapter states the classification and convergence theorems with their hypotheses
+      (irreducibility, aperiodicity, positive recurrence, finite versus countable state space) and works through
+      examples: gambler's ruin, the two-state chain, the hypercube, M/M/1. It then turns to random walks and
+      electrical networks, continuous time and queues, and MCMC.
+    stops:
+      - note: markov-chain-basics
+        why: Definitions, Chapman–Kolmogorov, classes and periodicity, recurrence criteria, and the chain–PDE dictionary used in the rest of the chapter.
+      - note: hitting-times-and-harmonic-functions
+        why: Hitting probabilities and times as discrete Dirichlet and Poisson problems, the maximum principle, and gambler's ruin.
+      - note: moran-fixation-probability
+        why: A worked absorbing birth–death chain from evolutionary game theory, where fixation is a hitting probability.
+      - note: stationary-distributions-and-ergodic-theorem
+        why: Existence and uniqueness, Kac's formula, the convergence and ergodic theorems with their hypotheses, detailed balance as self-adjointness, and PageRank.
+      - note: mixing-times-and-spectral-gap
+        why: How fast chains converge, via coupling, the spectral gap as a Poincaré constant, Cheeger's inequality and cutoff.
+      - note: random-walks-on-lattices-and-graphs
+        why: Graph Laplacians, Pólya's theorem, electrical networks as potential theory, and Donsker's scaling to Brownian motion.
+      - note: continuous-time-markov-chains
+        why: Q-matrices, the master equation as a discrete Fokker–Planck equation, explosion, birth–death processes and queues.
+      - note: markov-chain-monte-carlo
+        why: Running the theory backwards to sample a target, with Langevin and MALA as the diffusion analogue.
+  - id: stochastic-processes
+    title: Processes in continuous time
+    period: 1900–1977
+    intro: |
+      Continuous-time processes are where probability becomes PDE. Each process in this chapter comes with a
+      generator: a difference operator for the Poisson process, $\tfrac12\Delta$ for Brownian motion, the
+      Ornstein–Uhlenbeck operator $\Delta - x\cdot\nabla$, and integro-differential operators such as the
+      fractional Laplacian for Lévy processes. Martingales and Itô's formula are the two tools that turn a
+      generator into equations for expectations, hitting probabilities and prices, and they set up the
+      Kolmogorov, Feynman–Kac and Girsanov notes of the next chapter.
+    stops:
+      - note: poisson-process
+        why: The simplest jump process; its generator is a difference operator and its jumps form a Poisson random measure.
+      - note: brownian-motion
+        why: The heat kernel as a transition density, path regularity, quadratic variation and the reflection principle.
+      - note: martingales-and-optional-stopping
+        why: The tool that turns generators into hitting probabilities and prices; optional stopping with its hypotheses.
+      - note: ito-calculus-and-sdes
+        why: Itô's formula is the bridge from SDEs to second-order PDE through the generator.
+      - note: ornstein-uhlenbeck-and-gaussian-processes
+        why: The solvable diffusion (Mehler, spectral gap 1) and the Gaussian-process view behind GP regression.
+      - note: levy-processes-and-jumps
+        why: Lévy–Khintchine and Lévy–Itô; nonlocal generators and the fractional Laplacian.
+  - id: probability-and-pde
+    title: Where probability meets PDE
+    period: 1931–2026
+    intro: |
+      A diffusion is a semigroup whose generator is a second-order operator: expectations solve the backward
+      (HJB-like) equation, laws solve the forward Fokker–Planck equation, and the two are adjoint. Feynman–Kac
+      and exit times turn Dirichlet and Cauchy problems into path expectations, with sharp conditions (growth
+      classes, regular boundary points). Girsanov's theorem and the log transform explain why
+      quadratic-Hamiltonian HJB equations are secretly linear and why relative entropy on path space is a
+      control cost. The chapter ends with long-time behaviour (log-Sobolev, Bakry–Émery) and with mean-field
+      limits of interacting diffusions, the probabilistic side of MFG.
+    stops:
+      - note: kolmogorov-equations-and-fokker-planck
+        why: The dictionary for the chapter. Generator, backward and forward equations, their duality (the HJB/FP pair), invariant measures and Gibbs laws.
+      - note: feynman-kac-and-dirichlet-problem
+        why: Potentials, sources and domains. Exit-time formulas, regular points and Kramers' escape rate.
+      - note: girsanov-and-hopf-cole
+        why: Changing the drift changes the measure. The log transform turns linear PDEs into quadratic HJB, giving Boué–Dupuis and Schrödinger bridges.
+      - note: functional-inequalities-and-convergence-to-equilibrium
+        why: How fast Fokker–Planck forgets its initial datum. Poincaré, log-Sobolev, Bakry–Émery and metastability.
+      - note: mckean-vlasov-and-propagation-of-chaos
+        why: The probabilistic skeleton of MFG. Nonlinear Fokker–Planck, Sznitman coupling and the 1/√N rate.
+  - id: applications
+    title: Applications
+    intro: |
+      The same few tools (generators, Kolmogorov equations, Feynman–Kac, Girsanov, Riccati equations) solve
+      central problems in quite different fields. In population genetics, the Wright–Fisher diffusion turns
+      drift, fixation and mutation balance into one-dimensional boundary-value problems, and its moments are dual
+      to Kingman's coalescent. In finance, hedging turns option pricing into a backward parabolic equation,
+      Girsanov explains why the expectation uses the interest rate instead of the true drift, and a change of
+      variables reduces everything to the heat equation. The Kalman filter is repeated Gaussian conditioning,
+      and its covariance obeys the Riccati equation of linear-quadratic control run forward in time. Branching
+      processes, the Moran process and diffusion models show the same machinery in cancer evolution and
+      generative ML.
+    stops:
+      - note: wright-fisher-and-kimura-diffusion
+        why: Genetic drift as a degenerate diffusion; fixation, mutation balance and the coalescent from 1-d ODEs.
+      - note: moran-fixation-probability
+        why: The birth–death counterpart; its exact fixation formula checks the diffusion (Moran ≈ Wright–Fisher with N/2).
+      - note: branching-process-resistance
+        why: Branching processes and the generating-function PDE, the other way to get Haldane's 2s.
+      - note: pre-existing-resistance
+        why: Luria–Delbrück, where the mean and the probability of resistance tell different stories.
+      - note: black-scholes-and-risk-neutral-pricing
+        why: Itô, Feynman–Kac and Girsanov in one model, reduced explicitly to the heat equation.
+      - note: kalman-filter
+        why: Filtering as Gaussian conditioning; the Riccati equation shared with LQ control.
+      - note: score-based-diffusion
+        why: Forward and reverse SDEs, Fokker–Planck and Girsanov at work in generative ML.
+open_questions:
+  - title: When exactly does a family of Markov chains have cutoff?
+    body: |
+      Many natural families (random transpositions, riffle shuffles, the lazy walk on the hypercube) converge
+      to equilibrium abruptly: total-variation distance stays near 1 and then drops to 0 in a window much
+      shorter than the mixing time. For reversible chains a necessary condition is the **product condition**
+      $t_{\mathrm{mix}} \cdot \text{gap} \to \infty$. It is known to be sufficient for some restricted
+      classes, such as birth–death chains, but not in general. A useful general criterion for when cutoff
+      occurs is still missing, even for reversible chains, and is the natural discrete analogue of asking when
+      a Fokker–Planck flow relaxes in a sharp front. See the cutoff section of the mixing-times note.
+    chapter: markov-chains
+    notes: [mixing-times-and-spectral-gap]
+    status: partly answered
+  - title: Propagation of chaos for singular interactions
+    body: |
+      For Lipschitz interaction kernels, Sznitman's coupling gives propagation of chaos with the rate
+      $1/\sqrt N$. Many models of real interest have singular kernels: Coulomb and Riesz gases, the 2D vortex
+      model of Navier–Stokes, and Keller–Segel chemotaxis. Relative-entropy and modulated-energy methods have
+      extended the theory to broad classes of singular kernels, but the full range (attractive singular
+      kernels near blow-up, and sharp rates) remains open. This matters directly for MFG with singular
+      couplings. See the McKean–Vlasov note.
+    chapter: probability-and-pde
+    notes: [mckean-vlasov-and-propagation-of-chaos]
+    status: partly answered
+papers:
+  - year: 1875
+    authors: Watson, Galton
+    title: On the probability of the extinction of families
+    venue: J. Anthropol. Inst. G. B. Irel. 4:138–144
+    doi: 10.2307/2841222
+    chapter: distributions
+    notes: [generating-functions-and-characteristic-functions]
+    note: The surname-extinction problem and the origin of branching processes, solved by iterating the offspring pgf.
+  - year: 1943
+    authors: Luria, Delbrück
+    title: Mutations of bacteria from virus sensitivity to virus resistance
+    venue: Genetics 28:491–511
+    doi: 10.1093/genetics/28.6.491
+    chapter: distributions
+    notes: [bernoulli-binomial-poisson, heavy-tailed-and-stable-laws]
+    landmark: true
+    note: Variance far above the Poisson benchmark shows mutations precede selection; the jackpot distribution has a tail of index 1.
+  - year: 1957
+    authors: Jaynes
+    title: Information theory and statistical mechanics
+    venue: Phys. Rev. 106:620–630
+    doi: 10.1103/PhysRev.106.620
+    chapter: distributions
+    notes: [exponential-families-and-maximum-entropy]
+    landmark: true
+    note: Maximum entropy as inference; Gibbs measures from moment constraints, with β as a Lagrange multiplier.
+  - year: 1960
+    authors: Le Cam
+    title: An approximation theorem for the Poisson binomial distribution
+    venue: Pacific J. Math. 10:1181–1197
+    doi: 10.2140/pjm.1960.10.1181
+    chapter: distributions
+    notes: [bernoulli-binomial-poisson]
+    note: The total-variation bound $\sum p_i^2$ for Poisson approximation of sums of independent Bernoullis.
+  - year: 1963
+    authors: Mandelbrot
+    title: The variation of certain speculative prices
+    venue: J. Business 36:394–419
+    doi: 10.1086/294632
+    chapter: distributions
+    notes: [heavy-tailed-and-stable-laws]
+    note: Non-Gaussian stable laws for cotton price changes; the start of heavy tails in finance.
+  - year: 1973
+    authors: Kesten
+    title: Random difference equations and renewal theory for products of random matrices
+    venue: Acta Math. 131:207–248
+    doi: 10.1007/BF02392040
+    chapter: distributions
+    notes: [heavy-tailed-and-stable-laws]
+    note: $X = AX + B$ has power-law tails with exponent $\kappa$ solving $E A^\kappa = 1$.
+  - year: 1975
+    authors: Donsker, Varadhan
+    title: Asymptotic evaluation of certain Markov process expectations for large time, I
+    venue: Comm. Pure Appl. Math. 28:1–47
+    doi: 10.1002/cpa.3160280102
+    chapter: distributions
+    notes: [exponential-families-and-maximum-entropy]
+    landmark: true
+    note: Large deviations for Markov processes; the source of the variational formula pairing relative entropy with the log-mgf.
+  - year: 1979
+    authors: Diaconis, Ylvisaker
+    title: Conjugate priors for exponential families
+    venue: Ann. Statist. 7:269–281
+    doi: 10.1214/aos/1176344611
+    chapter: distributions
+    notes: [exponential-families-and-maximum-entropy, beta-dirichlet-uniform]
+    note: Under conjugate priors the posterior mean of the mean parameter is linear in the data, and this characterizes them.
+  - year: 2007
+    authors: Caffarelli, Silvestre
+    title: An extension problem related to the fractional Laplacian
+    venue: Comm. PDE 32:1245–1260
+    doi: 10.1080/03605300600987306
+    chapter: distributions
+    notes: [heavy-tailed-and-stable-laws]
+    note: The fractional Laplacian as a Dirichlet-to-Neumann map of a degenerate elliptic extension.
+  - year: 1922
+    authors: Lindeberg
+    title: Eine neue Herleitung des Exponentialgesetzes in der Wahrscheinlichkeitsrechnung
+    venue: Math. Z. 15:211–225
+    doi: 10.1007/BF01494395
+    chapter: limit-theorems
+    notes: [laws-of-large-numbers-and-clt]
+    landmark: true
+    note: The CLT under the Lindeberg condition, by the replacement method.
+  - year: 1938
+    authors: Cramér
+    title: Sur un nouveau théorème-limite de la théorie des probabilités
+    venue: Actualités Scientifiques et Industrielles 736 (Hermann)
+    url: https://arxiv.org/abs/1802.05988
+    chapter: limit-theorems
+    notes: [large-deviations-cramer-sanov]
+    landmark: true
+    note: The first large deviation theorem, for sample means. The link is Touchette's English translation.
+  - year: 1941
+    authors: Berry
+    title: The accuracy of the Gaussian approximation to the sum of independent variates
+    venue: Trans. Amer. Math. Soc. 49:122–136
+    doi: 10.1090/S0002-9947-1941-0003498-3
+    chapter: limit-theorems
+    notes: [laws-of-large-numbers-and-clt]
+    note: The $n^{-1/2}$ rate in the CLT under a third-moment assumption.
+  - year: 1952
+    authors: Chernoff
+    title: A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations
+    venue: Ann. Math. Stat. 23:493–507
+    doi: 10.1214/aoms/1177729330
+    chapter: limit-theorems
+    notes: [concentration-inequalities, large-deviations-cramer-sanov]
+    note: The exponential Markov bound, optimized over the tilt.
+  - year: 1963
+    authors: Hoeffding
+    title: Probability inequalities for sums of bounded random variables
+    venue: J. Amer. Statist. Assoc. 58:13–30
+    doi: 10.1080/01621459.1963.10500830
+    chapter: limit-theorems
+    notes: [concentration-inequalities]
+    landmark: true
+    note: Hoeffding's lemma and inequality for bounded summands.
+  - year: 1966
+    authors: Varadhan
+    title: Asymptotic probabilities and differential equations
+    venue: Comm. Pure Appl. Math. 19:261–286
+    doi: 10.1002/cpa.3160190303
+    chapter: limit-theorems
+    notes: [large-deviations-cramer-sanov]
+    landmark: true
+    note: The general LDP framework and Varadhan's lemma, motivated by PDE asymptotics.
+  - year: 1984
+    authors: Freidlin, Wentzell
+    title: Random Perturbations of Dynamical Systems
+    venue: Grundlehren der mathematischen Wissenschaften (Springer)
+    doi: 10.1007/978-1-4684-0176-9
+    chapter: limit-theorems
+    notes: [large-deviations-cramer-sanov]
+    note: Small-noise sample-path large deviations, the quasipotential and exit times.
+  - year: 1989
+    authors: McDiarmid
+    title: On the method of bounded differences
+    venue: Surveys in Combinatorics 1989, 148–188 (Cambridge UP)
+    doi: 10.1017/CBO9781107359949.008
+    chapter: limit-theorems
+    notes: [concentration-inequalities]
+    note: The bounded-differences inequality via martingales.
+  - year: 1921
+    authors: Pólya
+    title: Über eine Aufgabe der Wahrscheinlichkeitsrechnung betreffend die Irrfahrt im Straßennetz
+    venue: Math. Ann. 84:149–160
+    doi: 10.1007/BF01458701
+    chapter: markov-chains
+    notes: [random-walks-on-lattices-and-graphs]
+    landmark: true
+    note: Simple random walk on $\mathbb Z^d$ is recurrent iff $d \le 2$.
+  - year: 1947
+    authors: Kac
+    title: On the notion of recurrence in discrete stochastic processes
+    venue: Bull. Amer. Math. Soc. 53:1002–1010
+    doi: 10.1090/S0002-9904-1947-08927-8
+    chapter: markov-chains
+    notes: [stationary-distributions-and-ergodic-theorem]
+    note: Mean return time equals $1/\pi(x)$; the Ehrenfest urn and the recurrence paradox.
+  - year: 1953
+    authors: Metropolis, Rosenbluth, Rosenbluth, Teller, Teller
+    title: Equation of state calculations by fast computing machines
+    venue: J. Chem. Phys. 21:1087–1092
+    doi: 10.1063/1.1699114
+    chapter: markov-chains
+    notes: [markov-chain-monte-carlo]
+    landmark: true
+    note: The Metropolis algorithm, introduced to compute an equation of state.
+  - year: 1970
+    authors: Hastings
+    title: Monte Carlo sampling methods using Markov chains and their applications
+    venue: Biometrika 57:97–109
+    doi: 10.1093/biomet/57.1.97
+    chapter: markov-chains
+    notes: [markov-chain-monte-carlo]
+    landmark: true
+    note: Extends Metropolis to asymmetric proposals (the Hastings correction).
+  - year: 1981
+    authors: Diaconis, Shahshahani
+    title: Generating a random permutation with random transpositions
+    venue: Z. Wahrsch. Verw. Gebiete 57:159–179
+    doi: 10.1007/BF00535487
+    chapter: markov-chains
+    notes: [mixing-times-and-spectral-gap]
+    note: Representation theory gives the first proof of cutoff, at $\tfrac12 n\log n$ random transpositions.
+  - year: 1984
+    authors: Geman, Geman
+    title: Stochastic relaxation, Gibbs distributions, and the Bayesian restoration of images
+    venue: IEEE Trans. Pattern Anal. Mach. Intell. 6:721–741
+    doi: 10.1109/TPAMI.1984.4767596
+    chapter: markov-chains
+    notes: [markov-chain-monte-carlo]
+    note: Names and analyses the Gibbs sampler; annealing for image restoration.
+  - year: 1984
+    authors: Doyle, Snell
+    title: Random Walks and Electric Networks
+    venue: Mathematical Association of America
+    arxiv: math/0001057
+    chapter: markov-chains
+    notes: [random-walks-on-lattices-and-graphs]
+    note: The classic exposition of voltages as hitting probabilities and recurrence via resistance.
+  - year: 1992
+    authors: Bayer, Diaconis
+    title: Trailing the dovetail shuffle to its lair
+    venue: Ann. Appl. Probab. 2:294–313
+    doi: 10.1214/aoap/1177005705
+    chapter: markov-chains
+    notes: [mixing-times-and-spectral-gap]
+    note: Exact total-variation distance for riffle shuffles; cutoff at $\tfrac32\log_2 n$, the "seven shuffles" result.
+  - year: 1900
+    authors: Bachelier
+    title: Théorie de la spéculation
+    venue: Ann. Sci. Éc. Norm. Supér. 17:21–86
+    doi: 10.24033/asens.476
+    chapter: stochastic-processes
+    notes: [brownian-motion]
+    note: Brownian motion as a model of prices, five years before Einstein.
+  - year: 1905
+    authors: Einstein
+    title: Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen
+    venue: Ann. Phys. 322:549–560
+    doi: 10.1002/andp.19053220806
+    chapter: stochastic-processes
+    notes: [brownian-motion]
+    landmark: true
+    note: The diffusion equation for suspended particles and the diffusion coefficient, which became a test of atomism.
+  - year: 1923
+    authors: Wiener
+    title: Differential-space
+    venue: J. Math. Phys. 2:131–174
+    doi: 10.1002/sapm192321131
+    chapter: stochastic-processes
+    notes: [brownian-motion]
+    landmark: true
+    note: The first rigorous construction of Brownian motion (Wiener measure).
+  - year: 1930
+    authors: Uhlenbeck, Ornstein
+    title: On the theory of the Brownian motion
+    venue: Phys. Rev. 36:823–841
+    doi: 10.1103/PhysRev.36.823
+    chapter: stochastic-processes
+    notes: [ornstein-uhlenbeck-and-gaussian-processes]
+    note: The Ornstein–Uhlenbeck velocity process in the Langevin model.
+  - year: 1933
+    authors: Paley, Wiener, Zygmund
+    title: Notes on random functions
+    venue: Math. Z. 37:647–668
+    doi: 10.1007/BF01474606
+    chapter: stochastic-processes
+    notes: [brownian-motion]
+    note: Brownian paths are nowhere differentiable.
+  - year: 1944
+    authors: Itô
+    title: Stochastic integral
+    venue: Proc. Imp. Acad. Tokyo 20:519–524
+    doi: 10.3792/pia/1195572786
+    chapter: stochastic-processes
+    notes: [ito-calculus-and-sdes]
+    landmark: true
+    note: Defines the Itô integral.
+  - year: 1976
+    authors: Merton
+    title: Option pricing when underlying stock returns are discontinuous
+    venue: J. Financ. Econ. 3:125–144
+    doi: 10.1016/0304-405X(76)90022-2
+    chapter: stochastic-processes
+    notes: [levy-processes-and-jumps]
+    note: The jump-diffusion model; option prices solve an integro-differential equation.
+  - year: 1977
+    authors: Vasicek
+    title: An equilibrium characterization of the term structure
+    venue: J. Financ. Econ. 5:177–188
+    doi: 10.1016/0304-405X(77)90016-2
+    chapter: stochastic-processes
+    notes: [ornstein-uhlenbeck-and-gaussian-processes]
+    note: The OU short-rate model.
+  - year: 1931
+    authors: Kolmogorov
+    title: Über die analytischen Methoden in der Wahrscheinlichkeitsrechnung
+    venue: Math. Ann. 104:415–458
+    doi: 10.1007/BF01457949
+    chapter: probability-and-pde
+    notes: [kolmogorov-equations-and-fokker-planck, continuous-time-markov-chains]
+    landmark: true
+    note: The backward and forward equations for Markov processes in continuous time.
+  - year: 1940
+    authors: Kramers
+    title: Brownian motion in a field of force and the diffusion model of chemical reactions
+    venue: Physica 7:284–304
+    doi: 10.1016/S0031-8914(40)90098-2
+    chapter: probability-and-pde
+    notes: [feynman-kac-and-dirichlet-problem]
+    note: Escape rate over a potential barrier; the origin of the Eyring–Kramers formula.
+  - year: 1949
+    authors: Kac
+    title: On distributions of certain Wiener functionals
+    venue: Trans. Amer. Math. Soc. 65:1–13
+    doi: 10.1090/S0002-9947-1949-0027960-X
+    chapter: probability-and-pde
+    notes: [feynman-kac-and-dirichlet-problem]
+    landmark: true
+    note: The Feynman–Kac formula for Brownian functionals with a potential.
+  - year: 1960
+    authors: Girsanov
+    title: On transforming a certain class of stochastic processes by absolutely continuous substitution of measures
+    venue: Theory Probab. Appl. 5:285–301
+    doi: 10.1137/1105027
+    chapter: probability-and-pde
+    notes: [girsanov-and-hopf-cole]
+    landmark: true
+    note: Change of drift as change of measure.
+  - year: 1966
+    authors: McKean
+    title: A class of Markov processes associated with nonlinear parabolic equations
+    venue: Proc. Natl. Acad. Sci. USA 56:1907–1911
+    doi: 10.1073/pnas.56.6.1907
+    chapter: probability-and-pde
+    notes: [mckean-vlasov-and-propagation-of-chaos]
+    landmark: true
+    note: Diffusions whose coefficients depend on their own law (McKean–Vlasov).
+  - year: 1975
+    authors: Gross
+    title: Logarithmic Sobolev inequalities
+    venue: Amer. J. Math. 97:1061–1083
+    doi: 10.2307/2373688
+    chapter: probability-and-pde
+    notes: [functional-inequalities-and-convergence-to-equilibrium]
+    note: Log-Sobolev inequalities and their equivalence with hypercontractivity.
+  - year: 1985
+    authors: Bakry, Émery
+    title: Diffusions hypercontractives
+    venue: Séminaire de Probabilités XIX, Lecture Notes in Math. 1123:177–206
+    doi: 10.1007/BFb0075847
+    chapter: probability-and-pde
+    notes: [functional-inequalities-and-convergence-to-equilibrium]
+    landmark: true
+    note: The Γ₂ criterion; curvature bounds imply log-Sobolev.
+  - year: 1991
+    authors: Sznitman
+    title: Topics in propagation of chaos
+    venue: École d'Été de Probabilités de Saint-Flour XIX, Lecture Notes in Math. 1464:165–251
+    doi: 10.1007/BFb0085169
+    chapter: probability-and-pde
+    notes: [mckean-vlasov-and-propagation-of-chaos]
+    note: The standard reference; coupling proof of propagation of chaos.
+  - year: 1998
+    authors: Boué, Dupuis
+    title: A variational representation for certain functionals of Brownian motion
+    venue: Ann. Probab. 26:1641–1659
+    doi: 10.1214/aop/1022855876
+    chapter: probability-and-pde
+    notes: [girsanov-and-hopf-cole]
+    note: $-\log E\,e^{-F(W)}$ as a stochastic control problem; a route to Laplace principles.
+  - year: 1998
+    authors: Jordan, Kinderlehrer, Otto
+    title: The variational formulation of the Fokker–Planck equation
+    venue: SIAM J. Math. Anal. 29:1–17
+    doi: 10.1137/S0036141096303359
+    chapter: probability-and-pde
+    notes: [kolmogorov-equations-and-fokker-planck]
+    note: Fokker–Planck as the Wasserstein gradient flow of free energy (the JKO scheme).
+  - year: 1931
+    authors: Wright
+    title: Evolution in Mendelian populations
+    venue: Genetics 16:97–159
+    doi: 10.1093/genetics/16.2.97
+    chapter: applications
+    notes: [wright-fisher-and-kimura-diffusion]
+    landmark: true
+    note: Drift in finite populations and the stationary allele-frequency distribution.
+  - year: 1960
+    authors: Kalman
+    title: A new approach to linear filtering and prediction problems
+    venue: J. Basic Eng. 82:35–45
+    doi: 10.1115/1.3662552
+    chapter: applications
+    notes: [kalman-filter]
+    landmark: true
+    note: The discrete-time recursive filter, and its duality with control.
+  - year: 1961
+    authors: Kalman, Bucy
+    title: New results in linear filtering and prediction theory
+    venue: J. Basic Eng. 83:95–108
+    doi: 10.1115/1.3658902
+    chapter: applications
+    notes: [kalman-filter]
+    note: The continuous-time filter and its Riccati ODE.
+  - year: 1962
+    authors: Kimura
+    title: On the probability of fixation of mutant genes in a population
+    venue: Genetics 47:713–719
+    doi: 10.1093/genetics/47.6.713
+    chapter: applications
+    notes: [wright-fisher-and-kimura-diffusion]
+    landmark: true
+    note: Fixation probabilities from the backward equation of the diffusion.
+  - year: 1973
+    authors: Black, Scholes
+    title: The pricing of options and corporate liabilities
+    venue: J. Political Economy 81:637–654
+    doi: 10.1086/260062
+    chapter: applications
+    notes: [black-scholes-and-risk-neutral-pricing]
+    landmark: true
+    note: The hedging argument and the option-pricing PDE.
+  - year: 1973
+    authors: Merton
+    title: Theory of rational option pricing
+    venue: Bell J. Econ. Manag. Sci. 4:141–183
+    doi: 10.2307/3003143
+    chapter: applications
+    notes: [black-scholes-and-risk-neutral-pricing]
+    note: No-arbitrage bounds and option pricing in continuous time.
+  - year: 1981
+    authors: Harrison, Pliska
+    title: Martingales and stochastic integrals in the theory of continuous trading
+    venue: Stoch. Proc. Appl. 11:215–260
+    doi: 10.1016/0304-4149(81)90026-0
+    chapter: applications
+    notes: [black-scholes-and-risk-neutral-pricing]
+    note: Pricing by equivalent martingale measures, and completeness.
+  - year: 1982
+    authors: Kingman
+    title: The coalescent
+    venue: Stoch. Proc. Appl. 13:235–248
+    doi: 10.1016/0304-4149(82)90011-4
+    chapter: applications
+    notes: [wright-fisher-and-kimura-diffusion]
+    note: The genealogy of a sample, dual to the neutral Wright–Fisher diffusion.

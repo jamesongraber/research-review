@@ -36,4 +36,7 @@ The owner is a mathematician (PDEs, mean field games).
 - Adding papers from a mining run: `/integrate-literature docs/literature/inbox-<date>.md`.
 - Cancer-modelling notes go in `content/mathematical-oncology/` and should be added as a stop of the tour
   in `content/tours/cancer-games-control-pdes.yaml` when they fit a chapter.
+- Probability notes go in `content/probability/` and, when they fit a chapter, become stops of
+  `content/tours/probability-for-pde.yaml` (distributions, limit theorems, Markov chains, continuous-time
+  processes, probability and PDE, applications).
 - Review progress lives only in the browser. Keep the export/import format (`store.ts`) backward compatible.
