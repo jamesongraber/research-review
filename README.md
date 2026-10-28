@@ -13,10 +13,19 @@ rebuilds and redeploys the app, and the installed app updates itself.
 - After each answer, **Full explanation** opens the part of the note that explains it. Your place in the
   review is saved at every step, so press Back (or the *Resume* bar) to continue exactly where you were.
   An unfinished review lasts until the end of the day.
+- **Skip and back.** *Skip ›* (or swiping left) passes over a card or quiz question without rating it,
+  so it stays due for a later session. Quiz questions also have *Skip this question* under the options. *‹* (or
+  swiping right) goes back one item and undoes its rating, so you can answer it again.
 - **Browse** has every note by subject, with search. Each note page has the article, its cards, related
   notes, and *Practice this note*.
+- **Swipe to turn pages.** On a note, swipe left for the next note and right for the previous one. A tour
+  stop follows the tour (across chapters); any other note follows its subject in Browse order. The pager at the
+  bottom shows where you are. On the main pages, swiping moves between the bottom tabs. Swipes that start at the
+  screen edge (Android's back gesture) or on something that scrolls sideways (wide equations, tables, the
+  subject chips) are ignored.
 - New items are introduced at most *New items per day* at a time (Settings, default 15).
-- On a laptop: <kbd>Space</kbd> reveals, <kbd>1</kbd>–<kbd>4</kbd> rate or pick an option.
+- On a laptop: <kbd>Space</kbd> reveals, <kbd>1</kbd>–<kbd>4</kbd> rate or pick an option, <kbd>→</kbd> skips,
+  <kbd>←</kbd> goes back.
 
 ## Adding what I learn
 

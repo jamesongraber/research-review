@@ -78,6 +78,25 @@ export function preview(id: string, now = new Date()): IPreview {
   return scheduler().repeat(state.cards[id] ?? createEmptyCard(now), now);
 }
 
+/** The item's scheduling state, as JSON-safe data, so a rating can be undone later. */
+export function snapshotCard(id: string): unknown {
+  const c = state.cards[id];
+  return c ? JSON.parse(JSON.stringify(c)) : null;
+}
+
+/** Undo the most recent rating of `id`: restore its earlier state (null = never seen) and drop the log entry. */
+export function undoRate(id: string, previous: unknown) {
+  if (previous) state.cards[id] = reviveCard(previous);
+  else delete state.cards[id];
+  for (let i = state.log.length - 1; i >= 0; i--) {
+    if (state.log[i].id === id) {
+      state.log.splice(i, 1);
+      break;
+    }
+  }
+  save();
+}
+
 export function rate(id: string, rating: Grade, now = new Date()): Card {
   const first = !state.cards[id];
   const { card } = scheduler().next(state.cards[id] ?? createEmptyCard(now), now, rating);

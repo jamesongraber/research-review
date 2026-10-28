@@ -963,3 +963,142 @@ button.chip.active {
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+/* ---- Swipe navigation ---- */
+
+/* Label at the screen edge while a horizontal swipe is in progress. */
+.swipe-hint {
+  position: fixed;
+  top: 50%;
+  z-index: 50;
+  max-width: 55vw;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.12s, color 0.12s, background 0.12s;
+}
+.swipe-hint.next {
+  right: 12px;
+}
+.swipe-hint.prev {
+  left: 12px;
+}
+.swipe-hint.ready {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.swipe-hint.none {
+  font-weight: 400;
+}
+
+/* Page-turn animation after a swipe or a pager tap. */
+main.slide-next {
+  animation: slide-from-right 0.2s ease-out;
+}
+main.slide-prev {
+  animation: slide-from-left 0.2s ease-out;
+}
+@keyframes slide-from-right {
+  from {
+    transform: translateX(40px);
+    opacity: 0.4;
+  }
+}
+@keyframes slide-from-left {
+  from {
+    transform: translateX(-40px);
+    opacity: 0.4;
+  }
+}
+
+/* Previous / next note at the bottom of a note. */
+.pager {
+  margin: 28px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.pager .where {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.pager-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pager-links a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+.pager-links a.next {
+  text-align: right;
+}
+.pager-links .dir {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.pager-links .t {
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.swipe-tip {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Review header: back and skip. */
+.review-bar .nav-btn {
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.review-bar .nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.review-bar .nav-btn.skip {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.button.subtle {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}

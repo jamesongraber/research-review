@@ -19,8 +19,28 @@ export interface Session {
   /** Display order of the current quiz item's options, as indices into item.options. */
   order: number[] | null;
   reviewed: number;
+  /** Items passed over with Skip (no rating). */
+  skipped: number;
+  /** What happened at each earlier position, newest last, so Back can undo it. */
+  history: Step[];
   updated: number;
 }
+
+export interface Step {
+  /** The position the step was taken at. */
+  pos: number;
+  id: string;
+  kind: 'grade' | 'skip';
+  /** For a grade: the card's scheduling state before it (null if it was new), from store.snapshotCard. */
+  before?: unknown;
+  /** For a grade: whether it appended the item to the queue again (learning step). */
+  requeued?: boolean;
+  /** Option order of a quiz item, so going back shows the same layout. */
+  order: number[] | null;
+}
+
+/** Undo history kept per session. */
+export const HISTORY_LIMIT = 100;
 
 /** What a session covers, decoded from its key. */
 export type Scope =
@@ -97,6 +117,7 @@ function prune(s: Session): Session {
     ...s,
     queue: [...before, ...after],
     pos: before.length,
+    history: [], // positions moved, so earlier steps can't be undone reliably
     ...(keepsCurrent ? {} : { revealed: false, chosen: null, order: null }),
   });
 }
@@ -116,7 +137,7 @@ function isActive(s: Session | undefined): boolean {
 export function loadSession(key: string): Session | undefined {
   const s = loadAll()[key];
   if (!s || !isActive(s)) return undefined;
-  const pruned = prune(s);
+  const pruned = prune({ ...s, skipped: s.skipped ?? 0, history: s.history ?? [] });
   return isActive(pruned) ? pruned : undefined;
 }
 
@@ -137,6 +158,8 @@ export function newSession(key = 'daily'): Session {
     chosen: null,
     order: null,
     reviewed: 0,
+    skipped: 0,
+    history: [],
     updated: Date.now(),
   });
 }

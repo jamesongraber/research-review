@@ -1,4 +1,6 @@
 import { chapterKey, latestSession, remaining, sessionHref, sessionKey, sessionLabel } from './session';
+import { TABS } from './nav';
+import { useSwipe } from './swipe';
 import { useRoute } from './util';
 import { Today } from './views/Today';
 import { Review } from './views/Review';
@@ -25,6 +27,15 @@ export function App() {
   const tab =
     page === 'note' || page === 'browse' ? 'browse' : page === 'tour' ? 'tour' : page === 'settings' ? 'settings' : 'today';
   const session = page === 'review' || page === 'today' ? undefined : latestSession();
+
+  // On the main pages, swiping moves between the bottom tabs. Notes and reviews register their own
+  // swipe actions (previous/next note, back/skip), so the tab bar stays out of their way there.
+  const tabIndex = TABS.findIndex((t) => t.id === tab);
+  const toTab = (i: number) => {
+    const t = TABS[i];
+    return t ? { label: t.label, run: () => void (location.hash = t.href) } : undefined;
+  };
+  useSwipe(page === 'note' || page === 'review' ? null : { next: toTab(tabIndex + 1), prev: toTab(tabIndex - 1) });
 
   return (
     <>

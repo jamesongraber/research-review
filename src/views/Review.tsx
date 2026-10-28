@@ -1,8 +1,19 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Rating, type Grade } from 'ts-fsrs';
 import { itemById, noteById, subjectName, type Item, type QuizItem } from '../content';
-import { exitHref, loadSession, newSession, saveSession, scopeOf, withOrder, type Session } from '../session';
-import { getCard, preview, rate } from '../store';
+import {
+  HISTORY_LIMIT,
+  exitHref,
+  loadSession,
+  newSession,
+  saveSession,
+  scopeOf,
+  withOrder,
+  type Session,
+  type Step,
+} from '../session';
+import { getCard, preview, rate, snapshotCard, undoRate } from '../store';
+import { navigate, useSwipe } from '../swipe';
 import { Html, formatInterval } from '../util';
 
 /** Items rescheduled sooner than this come back again in the same session. */
@@ -22,43 +33,102 @@ export function Review({ scopeKey }: { scopeKey: string }) {
   useEffect(() => saveSession(s), [s]);
   // Guards against a double tap rating the same position twice before re-render.
   const gradedPos = useRef(-1);
+  useEffect(() => window.scrollTo(0, 0), [s.pos]);
 
   const exit = exitHref(scopeKey);
   const scope = scopeOf(scopeKey);
   const id = s.queue[s.pos];
   const item = id ? itemById.get(id) : undefined;
+  const canGoBack = s.history.length > 0;
+
+  /** Move past the current item, recording what was done so Back can undo it. */
+  const advance = (prev: Session, step: Step, queue: string[], counts: Partial<Session>): Session =>
+    withOrder({
+      ...prev,
+      ...counts,
+      queue,
+      pos: prev.pos + 1,
+      revealed: false,
+      chosen: null,
+      order: null,
+      history: [...prev.history, step].slice(-HISTORY_LIMIT),
+    });
 
   function grade(rating: Grade) {
     if (gradedPos.current === s.pos) return;
     gradedPos.current = s.pos;
+    const before = snapshotCard(id);
     const now = new Date();
     const card = rate(id, rating, now);
-    const requeue = card.due.getTime() - now.getTime() < REQUEUE_MS;
+    const requeued = card.due.getTime() - now.getTime() < REQUEUE_MS;
     setS((prev) =>
-      withOrder({
-        ...prev,
-        queue: requeue ? [...prev.queue, id] : prev.queue,
-        pos: prev.pos + 1,
-        revealed: false,
-        chosen: null,
-        order: null,
-        reviewed: prev.reviewed + 1,
-      }),
+      advance(
+        prev,
+        { pos: prev.pos, id, kind: 'grade', before, requeued, order: prev.order },
+        requeued ? [...prev.queue, id] : prev.queue,
+        { reviewed: prev.reviewed + 1 },
+      ),
     );
   }
 
+  /** Pass over the current item without rating it; it stays due for a later session. */
+  function skip() {
+    if (!item) return;
+    setS((prev) =>
+      advance(prev, { pos: prev.pos, id, kind: 'skip', order: prev.order }, prev.queue, { skipped: prev.skipped + 1 }),
+    );
+  }
+
+  /** Go back one item, undoing its rating if it was rated. */
+  function back() {
+    const step = s.history[s.history.length - 1];
+    if (!step) return;
+    let queue = s.queue;
+    if (step.kind === 'grade') {
+      undoRate(step.id, step.before ?? null);
+      // The learning-step copy this grade appended is the last entry: later steps were undone first.
+      if (step.requeued && queue[queue.length - 1] === step.id) queue = queue.slice(0, -1);
+    }
+    gradedPos.current = -1;
+    setS({
+      ...s,
+      queue,
+      pos: step.pos,
+      revealed: false,
+      chosen: null,
+      order: step.order,
+      reviewed: Math.max(0, s.reviewed - (step.kind === 'grade' ? 1 : 0)),
+      skipped: Math.max(0, s.skipped - (step.kind === 'skip' ? 1 : 0)),
+      history: s.history.slice(0, -1),
+    });
+  }
+
+  const skipAction = item ? { label: 'Skip', run: skip } : undefined;
+  const backAction = canGoBack ? { label: 'Back', run: back } : undefined;
+  useSwipe({ next: skipAction, prev: backAction });
+  useKeys((key) => {
+    if (key === 'ArrowRight') navigate(skipAction, 'next');
+    else if (key === 'ArrowLeft') navigate(backAction, 'prev');
+  });
+
   if (!item) {
+    const any = s.reviewed > 0 || s.skipped > 0;
     return (
       <div class="page review-done">
-        <h1>{s.reviewed ? 'Session complete' : 'Nothing to review'}</h1>
+        <h1>{any ? 'Session complete' : 'Nothing to review'}</h1>
         <p class="muted">
-          {s.reviewed
-            ? `${s.reviewed} review${s.reviewed === 1 ? '' : 's'} done.`
+          {any
+            ? `${s.reviewed} review${s.reviewed === 1 ? '' : 's'} done${s.skipped ? `, ${s.skipped} skipped` : ''}.`
             : 'No cards are due and today’s new cards are used up.'}
         </p>
         <a class="button primary block" href={exit}>
           {scope.kind === 'note' ? 'Back to note' : scope.kind === 'chapter' ? 'Back to tour' : 'Back to Today'}
         </a>
+        {canGoBack && (
+          <button class="button block" onClick={() => navigate(backAction, 'prev')}>
+            ‹ Back to the last item
+          </button>
+        )}
       </div>
     );
   }
@@ -70,10 +140,16 @@ export function Review({ scopeKey }: { scopeKey: string }) {
         <a href={exit} class="close" aria-label="Leave review (progress is kept)">
           ✕
         </a>
+        <button class="nav-btn" disabled={!canGoBack} aria-label="Back to the previous item" onClick={() => navigate(backAction, 'prev')}>
+          ‹
+        </button>
         <div class="progress">
           <div style={{ width: `${(s.pos / s.queue.length) * 100}%` }} />
         </div>
         <span class="count">{s.queue.length - s.pos}</span>
+        <button class="nav-btn skip" aria-label="Skip this item" onClick={() => navigate(skipAction, 'next')}>
+          Skip ›
+        </button>
       </header>
 
       <div class="item-meta">
@@ -97,6 +173,7 @@ export function Review({ scopeKey }: { scopeKey: string }) {
           chosen={s.chosen}
           onChoose={(i) => setS((prev) => ({ ...prev, chosen: i }))}
           onGrade={grade}
+          onSkip={() => navigate(skipAction, 'next')}
         />
       )}
     </div>
@@ -170,8 +247,9 @@ function QuizFace(props: {
   chosen: number | null;
   onChoose: (i: number) => void;
   onGrade: (r: Grade) => void;
+  onSkip: () => void;
 }) {
-  const { item, order, chosen, onChoose, onGrade } = props;
+  const { item, order, chosen, onChoose, onGrade, onSkip } = props;
   const options = order.map((i) => item.options[i]);
   const answered = chosen !== null;
   const correct = answered && options[chosen].correct;
@@ -205,6 +283,13 @@ function QuizFace(props: {
           </div>
         )}
       </article>
+      {!answered && (
+        <footer class="actions">
+          <button class="button block subtle" onClick={onSkip}>
+            Skip this question
+          </button>
+        </footer>
+      )}
       {answered && (
         <footer class="actions">
           {correct ? (
@@ -220,12 +305,12 @@ function QuizFace(props: {
   );
 }
 
-/** Keyboard shortcuts for reviewing on a laptop: space/enter to reveal, digits to answer. */
+/** Keyboard shortcuts for reviewing on a laptop: space/enter to reveal, digits to answer, arrows to skip/go back. */
 function useKeys(handler: (key: string) => void) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === ' ' || e.key === 'Enter' || /^[1-9]$/.test(e.key)) {
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowLeft' || e.key === 'ArrowRight' || /^[1-9]$/.test(e.key)) {
         e.preventDefault();
         handler(e.key);
       }

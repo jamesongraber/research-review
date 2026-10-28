@@ -1,11 +1,28 @@
 import { useEffect } from 'preact/hooks';
 import { backlinks, itemsByNote, noteById, papersForNote, subjectName, tourPlacements } from '../content';
+import { noteSequence, setTourContext } from '../nav';
 import { loadSession, sessionKey } from '../session';
+import { navigate, useSwipe, type SwipeAction } from '../swipe';
 import { getCard } from '../store';
 import { Html, formatInterval } from '../util';
 
 export function NoteView({ id, section }: { id: string; section?: string }) {
   const note = noteById.get(id);
+  const seq = note ? noteSequence(id) : undefined;
+  const go = (target: string | undefined): SwipeAction | undefined =>
+    target
+      ? {
+          label: noteById.get(target)?.title ?? target,
+          run: () => {
+            setTourContext(seq?.tourId);
+            location.hash = `#/note/${target}`;
+          },
+        }
+      : undefined;
+  const prevAction = go(seq?.prev);
+  const nextAction = go(seq?.next);
+  // Swipe left for the next note, right for the previous one.
+  useSwipe({ next: nextAction, prev: prevAction });
 
   // `#/note/<id>/<section>` (from a card's "Full explanation" link) jumps to that heading.
   useEffect(() => {
@@ -51,7 +68,8 @@ export function NoteView({ id, section }: { id: string; section?: string }) {
       {note.source && <p class="source">{note.source}</p>}
 
       {placements.map((p) => {
-        const prev = p.chapter.stops[p.index - 1]?.note;
+        const prev =
+          p.chapter.stops[p.index - 1]?.note ?? p.tour.chapters[p.chapterIndex - 1]?.stops.at(-1)?.note;
         const next = p.chapter.stops[p.index + 1]?.note ?? p.tour.chapters[p.chapterIndex + 1]?.stops[0]?.note;
         return (
           <nav class="tour-bar" key={`${p.tour.id}/${p.chapter.id}`}>
@@ -63,14 +81,14 @@ export function NoteView({ id, section }: { id: string; section?: string }) {
             </a>
             <span class="steps">
               {prev ? (
-                <a href={`#/note/${prev}`} title={noteById.get(prev)?.title}>
+                <a href={`#/note/${prev}`} title={noteById.get(prev)?.title} onClick={() => setTourContext(p.tour.id)}>
                   ‹ Prev
                 </a>
               ) : (
                 <span class="muted">‹ Prev</span>
               )}
               {next ? (
-                <a href={`#/note/${next}`} title={noteById.get(next)?.title}>
+                <a href={`#/note/${next}`} title={noteById.get(next)?.title} onClick={() => setTourContext(p.tour.id)}>
                   Next ›
                 </a>
               ) : (
@@ -154,6 +172,47 @@ export function NoteView({ id, section }: { id: string; section?: string }) {
             ))}
           </ul>
         </section>
+      )}
+
+      {seq && (seq.prev || seq.next) && (
+        <nav class="pager" aria-label="Previous and next note">
+          <a class="where" href={seq.href}>
+            {seq.label} · {seq.position} of {seq.total}
+          </a>
+          <div class="pager-links">
+            {seq.prev ? (
+              <a
+                class="prev"
+                href={`#/note/${seq.prev}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(prevAction, 'prev');
+                }}
+              >
+                <span class="dir">‹ Previous</span>
+                <span class="t">{prevAction?.label}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+            {seq.next ? (
+              <a
+                class="next"
+                href={`#/note/${seq.next}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate(nextAction, 'next');
+                }}
+              >
+                <span class="dir">Next ›</span>
+                <span class="t">{nextAction?.label}</span>
+              </a>
+            ) : (
+              <span />
+            )}
+          </div>
+          <p class="swipe-tip">Tip: swipe left or right to turn the page.</p>
+        </nav>
       )}
     </div>
   );

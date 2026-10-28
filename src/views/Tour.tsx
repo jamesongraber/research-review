@@ -9,6 +9,7 @@ import {
   type TourPaper,
   type TourQuestion,
 } from '../content';
+import { setTourContext } from '../nav';
 import { chapterKey, loadSession } from '../session';
 import { noteProgress } from '../store';
 import { Html } from '../util';
@@ -23,6 +24,8 @@ const TABS = [
 export function TourView({ id, tab }: { id?: string; tab?: string }) {
   const tour = id ? tourById.get(id) : tours.length === 1 ? tours[0] : undefined;
   if (!tour) return <TourList />;
+  // Notes opened from here follow this tour when swiping, even if they are stops of another tour too.
+  setTourContext(tour.id);
   const current = TABS.find((t) => t.id === tab)?.id ?? 'chapters';
   const stops = tour.chapters.flatMap((c) => c.stops);
   const studied = stops.filter((s) => noteProgress(s.note).seen > 0).length;
