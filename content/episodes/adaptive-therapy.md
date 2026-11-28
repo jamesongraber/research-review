@@ -1,179 +1,154 @@
 ---
 title: Keeping the enemy's enemy alive
-subtitle: Adaptive therapy, containment, and what "optimal" means when the tumour evolves back
+subtitle: Adaptive therapy, or why killing as many cancer cells as possible can backfire
 date: 2026-11-28
 notes: [adaptive-therapy-origins, adaptive-therapy-control, tumour-containment-theory, adaptive-therapy-dynamic-programming, extinction-therapy-two-strikes, multidrug-adaptive-scheduling, adaptive-therapy-trials-evidence, pre-existing-resistance, stackelberg-evolutionary-games, cancer-somatic-evolution]
 article: adaptive-therapy
 description: |
-  Why killing as many cancer cells as possible can be the wrong goal. Daniel and Nora follow adaptive
-  therapy from competitive release in ecology to a comparison theorem, an exit-time Hamilton–Jacobi–Bellman
-  equation, two-strike extinction and multidrug cycles. Then they read the prostate-cancer trial evidence
-  with its caveats intact, and find that the real argument is about the objective functional.
+  A farmer sprays a field and hands it to the resistant pests. Daniel and Nora follow that idea, competitive
+  release, from ecology into cancer treatment: why resistant cells are already there before the first dose,
+  why their only brake is their sensitive neighbours, and why "hold the tumour steady" is a theorem under one
+  clear hypothesis. Then the doctor as a leader in a game against an evolving opponent, the value function as
+  a map of what is left to play for, two-strike extinction therapy borrowed from conservation biology, what the
+  prostate-cancer trials do and do not show, and the open question of what "optimal" should even mean. The
+  formulas are in the companion article.
 ---
 
 ## Cold open
-NORA: Here's a sentence that sounds like malpractice. For some tumours, part of the doctor's job is to keep cancer cells alive.
-DANIEL: That does sound like malpractice.
-NORA: And yet there's a theorem behind it. In an idealised model, under one hypothesis that I'll state precisely later, holding the tumour at a steady size beats every other dosing schedule at delaying progression. And the most aggressive schedule, maximum dose all the time, is the worst one.
-DANIEL: The worst. Not just suboptimal.
-NORA: The worst, for that criterion. And here's the part I like. The first clinical trial built on this idea used a rule that already gave patients about half the standard amount of drug. It stopped treatment once a blood marker had halved. When the same group later refitted their model to the trial's own patients, the model said they had still treated too hard. They had killed too many of the cells that were protecting the patient.
+NORA: Picture a farmer with a pest problem. He sprays. It works beautifully. Within days almost every insect is dead, and the field looks clean.
+DANIEL: I can hear a "but" coming.
+NORA: A few insects survived, because they happened to carry something that lets them shrug off the spray. Before, they were rare, crowded out by millions of ordinary insects competing for the same plants. Now the competition is gone, and the whole field is theirs. Next season the farmer sprays again, and nothing happens.
+DANIEL: So he didn't create the resistant pests. He cleared the ground for them.
+NORA: Exactly. Now swap the field for a tumour, the spray for a cancer drug, and the farmer for an oncologist giving the highest dose a patient can tolerate. That's the worry behind today's episode. And here's the detail that hooked me. The first clinical trial built on this worry gave patients about half the usual amount of drug. Later, the same team fitted their model to those patients. And the model said: you still treated too hard.
+DANIEL: Too hard. With half the drug.
+NORA: With half the drug. They had killed too many of the cells that were protecting the patient.
 DANIEL: Protecting the patient from what?
 NORA: From the other cancer cells.
 [pause 1.5]
-DANIEL: This is Mean Field. I'm Daniel. Each episode we take one idea and follow it down to the mathematics underneath. Today it's adaptive therapy: the idea that in cancer treatment, maximising the kill can be the wrong goal. With me is Nora, who has worked across probability, PDE, economics and biology, and who has apparently made her peace with keeping tumours alive.
-NORA: Some tumours. Under some hypotheses. We'll get to which ones.
 
-## Competitive release
-DANIEL: Let's start with the biology, because I want to know what object we're controlling. What is a tumour, for the purposes of this conversation?
-NORA: A population under Darwinian selection. Cells vary, daughters inherit the variation, and some variants divide faster or die slower. That's somatic evolution, selection inside one body. The variation that matters for us is drug sensitivity: call the cells sensitive or resistant.
-DANIEL: And the resistant ones appear because of the drug?
-NORA: That's the common picture, and for large tumours it's mostly wrong. The classical calculation is Luria and Delbrück's, carried over to tumours by Goldie and Coldman. If each division makes a resistant mutant with small probability mu, a tumour of N cells has gone through about N divisions, so the chance that there's no resistant cell at all is about e to the minus mu N.
-DANIEL: And N is enormous.
-NORA: A cubic centimetre of tumour is about a billion cells. So mu N can easily be much bigger than one, especially since many different mutations can confer resistance. The resistant cells are almost surely there before you start. Treatment doesn't cause resistance. It reveals it.
-DANIEL: Reveals it how? If they're already there, why aren't they running the show?
-NORA: Because they're rare, resistance often carries a fitness cost so they grow a bit slower without the drug, and above all because they're competing with the sensitive cells for space and resources. Now give the maximum tolerated dose, which oncologists call M T D. You wipe out the sensitive cells. The space they occupied is suddenly free, and the resistant clone expands into it at close to its full growth rate.
-DANIEL: That's an ecology term, isn't it. Competitive release.
-NORA: Exactly, and it came over from ecology and pesticide resistance. Spray a field, kill the susceptible pests, and the resistant ones inherit the field. In 2009 Gatenby and colleagues brought the idea into oncology and named the strategy adaptive therapy. Their slogan was treatment for stability rather than treatment for cure. Hold the tumour burden steady, keep the sensitive cells around, and let them suppress the resistant ones for you.
-DANIEL: So the sensitive cells are a drug you don't have to give.
-NORA: That's a nice way to put it. They're an inhibitor of the resistant clone, and they're free.
-DANIEL: Let me push on the ethics straight away. You're telling a patient: we could shrink this, and we're choosing not to.
-NORA: It's a fair worry, and there are two answers. First, the idea is only interesting where cure isn't realistically on the table. With many targeted drugs the familiar pattern is dramatic shrinkage followed by a resistant relapse. Second, the claim is that the patient goes longer before treatment fails. Shrinkage is a means, not the goal. If shrinkage makes the relapse come sooner, it's the wrong means.
-DANIEL: "If" is doing a lot of work there.
-NORA: It's doing all the work. Which is why we need a model. The 2009 paper had simulations and one experiment, ovarian tumours in mice, where a stabilising schedule beat fixed dosing. In 2016 a breast cancer study in mice went further: in some animals the dose could be lowered step by step, even withdrawn, with the tumour still controlled.
+## The field after the spraying
+DANIEL: This is Mean Field. I'm Daniel. Each episode we take one idea and follow it down to its foundations. Today's idea sounds like malpractice: for some cancers, part of the doctor's job may be to keep cancer cells alive. It's called adaptive therapy. With me is Nora, who has worked across probability, PDE, economics and biology.
+NORA: And who would like to add, before anyone writes in: some cancers, under some hypotheses. We'll be precise about which.
+DANIEL: Then start with the object. What is a tumour, for this conversation?
+NORA: A population under Darwinian selection. Cells divide, and sometimes mutate when they do. Daughters inherit the change. Some changes let a cell divide faster or die slower, so its descendants take over. All of Darwin, running inside one body. Biologists call it somatic evolution. For today, the variation that matters is whether a cell is sensitive to the drug or resistant to it.
+DANIEL: And the drug is what makes cells resistant.
+NORA: That's the natural picture, and for a large tumour it's mostly wrong. In 1943 Luria and Delbrück asked whether bacteria become resistant to a virus because they meet it, or whether resistant mutants are already there, by chance. Their test was the jackpots. Grow many separate cultures and count the resistant bacteria in each. If resistance is a response, every culture gets roughly the same small number. If mutations happen at random during growth, a culture where one happened early has had generations to multiply it, so a few cultures have enormous counts and many have almost none. Uneven counts mean resistance was there before the challenge.
+DANIEL: And this carries over to tumours?
+NORA: In 1979 Goldie and Coldman made exactly that argument for cancer. And the numbers are brutal. A cubic centimetre of tumour holds about a billion cells. Every division is another lottery ticket for a resistance mutation, and often many different mutations would do. With that many tickets, the chance that nobody has won is tiny. So the resistant cells are almost surely there before the first dose. Treatment doesn't cause resistance. It reveals it.
+DANIEL: Then why aren't they already in charge?
+NORA: For the same reasons the resistant insects weren't. They're rare. Resistance sometimes carries a cost, so they may grow a little slower without the drug. And above all they're competing with a huge crowd of sensitive cells for space and resources. Now give the maximum tolerated dose, what oncologists call MTD. The sensitive crowd dies, the space opens up, and the resistant clone expands into it. Ecologists call this competitive release.
+DANIEL: When did oncology start taking the ecology seriously?
+NORA: The name adaptive therapy comes from Gatenby and colleagues, in 2009. Their slogan was treatment for stability rather than treatment for cure. Hold the tumour steady, keep the sensitive cells around, and let them hold back the resistant ones for you. The paper was mostly simulations, plus one experiment in mice carrying human ovarian tumours, where a stabilising schedule beat fixed dosing. In 2016 a breast cancer study in mice went further: in some animals the dose could be lowered step by step, even withdrawn, with the tumour still under control.
+DANIEL: I have to push on the ethics. You're telling a patient: we could shrink this, and we're choosing not to.
+NORA: It's the right worry, and there are two answers. First, the idea is only on the table where cure realistically isn't, where the expected story is shrinkage and then resistant relapse. Second, the goal is for the patient to go longer before treatment fails. Shrinkage is a means. If it brings the relapse sooner, it's the wrong means.
+DANIEL: That "if" is carrying a lot of weight.
+NORA: All of it. Which is why we need mathematics, and not just a story about insects.
 
-## Containment as a theorem
-DANIEL: Okay. Give me the simplest model that makes the point.
-NORA: Two populations, sensitive and resistant, n S and n R, with total burden n. A dose u between zero and one, where one is the maximum dose. Each type has its own net growth rate, r S or r R, both feel the same crowding, beta times the total burden, and the drug adds a death rate delta times u to the sensitive cells only.
-DANIEL: Competitive Lotka–Volterra, with a control acting on one species.
-NORA: Yes. And two identities fall out that tell you most of the story. First, differentiate the log of the ratio, resistant over sensitive. The crowding term cancels, because both types feel the same crowding. What's left is the difference of the growth rates, r R minus r S, plus delta times the dose.
-DANIEL: So the composition is driven by the dose alone.
-NORA: The dose alone. Drug pushes the tumour toward resistance. Treatment holidays push it back toward sensitivity, if resistance is costly. Second identity: the per-capita growth rate of the resistant cells is r R minus beta times the total burden. The dose doesn't appear.
-DANIEL: Because the drug doesn't touch them.
-NORA: Right. So your only lever on the resistant cells is the total burden, which means how many sensitive cells you leave alive. If beta is zero, if there's no competition, you have no lever at all, and adaptive therapy has no rationale.
-DANIEL: That's a clean hypothesis to attack. If the cells don't compete, the whole thing collapses.
-NORA: Yes. And notice the hypothesis is competition, not a cost of resistance. The cost turns out to be optional.
-DANIEL: What's the objective?
-NORA: Time to treatment failure: the first time the burden exceeds a critical size, call it n crit. Suppose n crit is below the resistant cells' own carrying capacity, r R over beta. Then while the burden stays under n crit, the resistant cells grow at a rate of at least r R minus beta times n crit, which is positive. And once they reach n crit on their own, you've failed, whatever the sensitive cells are doing.
-DANIEL: So there's an upper bound on the time to failure that holds for every policy.
-NORA: Yes. The time to failure is at most one over that slowest growth rate, times the log of n crit over the initial resistant population. The policy that nearly attains it is containment: let the tumour grow to n crit, then give just enough drug to hold it there. That keeps the resistant cells growing at their slowest possible rate, until the sensitive cells run out and the dose needed to hold the line exceeds the maximum.
-DANIEL: Numbers?
-NORA: Made-up parameters, purely illustrative. Sensitive cells grow at rate point three, resistant at point two, critical size one hundred, starting from ninety sensitive cells and one resistant. Maximum dose fails at about twenty-seven time units. A simple on-off rule, stop at half the starting size and resume at the starting size, fails at about thirty-four and a half. Containment lasts about forty-five. The bound is about forty-six.
-DANIEL: So containment nearly saturates the bound, and M T D gets a bit over half of it. But containment only slows resistance down.
-NORA: In this regime, yes. Holding the model tumour forever needs a critical size at least as large as the resistant carrying capacity, which means tolerating a big tumour.
-DANIEL: Now, is "containment is optimal" a theorem or a slogan? So far it's one toy model.
-NORA: It's a theorem, from Viossat and Noble in 2021, and the argument is lovely because it's pure ODE comparison. No Hamiltonian anywhere. The growth rates are general functions; the drug slows sensitive cells and doesn't affect resistant ones at all. And one hypothesis carries everything: the resistant growth rate is nonincreasing in the number of sensitive cells. More sensitive cells, slower resistant growth.
-DANIEL: The competition hypothesis, stated as monotonicity.
-NORA: Exactly. Compare ideal containment, which holds the total at its starting value, with any other dose path before that path progresses. At a first time where the two resistant populations touch, containment's total is the starting value and the other's is at most that. So containment has at least as many sensitive cells, and by the hypothesis its resistant cells grow no faster at that instant. Its resistant curve can never cross above the other.
-DANIEL: A first-touching-time argument. That's a maximum principle in disguise.
-NORA: It's the comparison principle for ODEs, yes. Resistant cells are pointwise fewest under containment, and containment only progresses once its own resistant cells fill the whole tolerated burden. So it outlasts every other policy, and ideal maximum dose is the worst one for that criterion.
+## The only brake
+DANIEL: So what's the simplest picture in which the story is actually true?
+NORA: Two kinds of cells in one tumour, sensitive and resistant, sharing the same limited space. Both grow when there's room and slow down when it's crowded, and everyone feels the crowding. The drug kills sensitive cells and does nothing whatsoever to resistant ones.
+DANIEL: Then what slows the resistant cells down?
+NORA: That's the heart of adaptive therapy. Nothing in your pharmacy touches them. The only thing that slows them is crowding, and the crowd is made of sensitive cells, the very cells you're deciding whether to kill. So the resistant cells have exactly one brake: their sensitive neighbours.
+DANIEL: So every sensitive cell you kill is your own foot coming off the brake.
+NORA: That's the picture. And look at what it does to the hypothesis. If the cells don't compete, if a resistant cell grows just as fast whether it's crowded or not, there's no brake at all, and adaptive therapy has no rationale. The idea stands or falls on competition. Not on resistance being costly. On competition.
+DANIEL: And the goal, exactly?
+NORA: Time until treatment fails, meaning the tumour grows past the largest size you're willing to tolerate. Here's a neat argument. While you stay under that ceiling, the crowd can only be so big, so the brake can only be pressed so hard. The resistant cells keep growing at some minimum pace, however you dose. And once they alone fill the tolerable size, you've failed. So there's a hard limit on how long any schedule at all can last.
+DANIEL: A bound every policy obeys.
+NORA: And one policy nearly reaches it. It's called containment. Let the tumour grow to the largest size you'll tolerate, then give just enough drug to hold it there. That keeps the crowd as big as it's allowed to be, so the brake is pressed as hard as it can be, for as long as there are sensitive cells left. In an illustrative example with made-up numbers, maximum dose gets a bit over half of the best possible time, and containment gets within a whisker of the limit. Unless you tolerate a very big tumour, it buys time rather than forever. The numbers and the formula for the limit are in the write-up.
+DANIEL: Now the question I always ask. Is "containment is best" a theorem or a slogan? So far you've shown me one toy.
+NORA: It's a theorem, from Viossat and Noble in 2021. The growth laws can be quite general. The drug slows sensitive cells and leaves resistant ones alone. And one hypothesis carries everything: more sensitive cells never make resistant cells grow faster. That's competition, said as carefully as it can be said.
+DANIEL: And the proof?
+NORA: It's a race. Picture two copies of the same tumour, one under containment and one under any other schedule you like. Watch the resistant cells in each. Suppose the two counts were ever about to meet. At that moment the contained tumour is held at its full size, and the other is no bigger, so the contained one has at least as many sensitive cells. More brake. So its resistant cells can't be growing faster, and its count can never overtake the other.
+DANIEL: That's a comparison principle. A first-touching argument, the same move as in a maximum principle.
+NORA: Exactly that, for ordinary differential equations. No Hamiltonian anywhere. The resistant cells are always fewest under containment, so it outlasts every other schedule. And maximum dose, in its idealised form, is the worst schedule for this goal.
 DANIEL: How big is the gain?
-NORA: In their Gompertz model you can say it in closed form. Let x be the log of the starting burden over the starting resistant count, divided by the log of the carrying capacity over the starting burden. Containment progresses at time x over rho, where rho is the growth constant. Ideal maximum dose progresses at the log of one plus x, over rho. The ratio is x over the log of one plus x, and rho drops out.
-DANIEL: And x is large when?
-NORA: When resistance is rare, and when the tumour is already close to its carrying capacity. At x equal to one, containment buys about one point four four times as long. At x equal to five, about two point eight. So containment pays most for a large tumour with rare resistance.
-DANIEL: Which is backwards from clinical instinct. A big tumour is the one you'd hit hardest.
-NORA: That's the counterintuitive bit. A big tumour is crowded, and crowding is exactly what suppresses the resistant clone.
-DANIEL: Where does it break?
-NORA: The obvious place is that sensitive cells don't only suppress resistance. They also produce it, by mutation. Hansen, Woods and Read wrote down that trade-off in 2017, for an infection, but the mathematics is the same. Setting suppression equal to mutational input gives a balance threshold on the resistant density. Above it, keep the sensitive cells. Below it, they're a net liability.
-DANIEL: So that's the case for hitting hard: remove the sensitive cells before they can manufacture resistance.
-NORA: That's the logic of aggressive treatment. In their analysis neither policy is a universal default; it depends on the tolerable burden, the current resistant density, and that threshold.
+NORA: This is where it turns counterintuitive. The gain is large when resistance is rare and when the tumour is already crowded, close to the biggest it could get. In one of their models, containment lasts nearly one and a half times as long in a modest case, and nearly three times as long when resistance is much rarer.
+DANIEL: That's backwards from instinct. The big tumour is the one you'd hit hardest.
+NORA: And the theorem says the big tumour is where the crowding is strongest. Crowding is the brake.
+DANIEL: So where does it break?
+NORA: Here's the honest catch. Sensitive cells don't only suppress resistance. They also produce it, because every sensitive division is another chance of a resistant mutant. Hansen, Woods and Read worked out that trade-off in 2017, for an infection, but the mathematics is the same. There's a balance point. When resistant cells are already common enough, the sensitive cells' suppression outweighs the mutants they make, so keep them. When resistant cells are rarer than that, the sensitive cells are a net liability, and hitting hard makes sense. Neither strategy is the default. And again, no cost of resistance was needed.
 
-## The value function
-DANIEL: I want to go where I live. You've given me comparison arguments. Where's the Hamilton–Jacobi–Bellman equation, the H J B?
-NORA: Pontryagin first, briefly. In the toy model the dose enters linearly, so the Hamiltonian is linear in the dose, and the sign of a switching function decides: full dose or nothing, bang-bang, unless the switching function vanishes on an interval, which is a singular arc. With the burden constraint you also get boundary arcs, where the burden sits exactly on the constraint. That boundary arc is containment.
-DANIEL: And the dynamic-programming side?
-NORA: The cleanest example is Gluzman, Scott and Vladimirsky, 2020. A game between three tumour cell types, with the simplex reduced to a square. One coordinate, p, is the fraction of glycolytic cells, which the drug targets. Untreated, in their regime, the system cycles. The process stops when p gets small, which is recovery, or close to one, which is failure.
-DANIEL: An exit-time problem.
-NORA: Yes. The cost is the integrated dose plus a time penalty sigma, with zero terminal cost on recovery and plus infinity on failure. So the value function solves a first-order exit-time H J B: the minimum over doses of the gradient of the value function dotted with the vector field, plus the dose, plus sigma, equals zero. Zero boundary data on the recovery set, plus infinity on the failure set.
-DANIEL: Why the time penalty?
-NORA: Without it, minimising total drug has no minimiser. You can always do slightly better by going slightly slower. The infimum isn't attained.
-DANIEL: Of course. And the dose enters affinely, so the minimiser sits at a corner.
-NORA: Bang-bang again, but now as a feedback law. You treat at full dose exactly when the marginal value of pushing p down exceeds the marginal cost of drug. The square is partitioned by switching curves, and a single optimal trajectory can cross them several times: on, off, on.
-DANIEL: What does it buy you?
-NORA: From one starting state in their paper, maximum dose recovers in total time about one point eight, at a cost of about five and a half. The optimal policy takes about eleven and a half time units but costs about two and a quarter. Far slower, far less drug. And the set of states that are incurable under maximum dose is much larger than the set incurable under the optimal feedback.
-DANIEL: And the punchline about Pontryagin?
-NORA: The value function isn't smooth. It has shocklines, where the gradient jumps. From a point on one of them, two different optimal trajectories have exactly the same cost. And from a nearby point, if you solve the Pontryagin system numerically, you land on one of two locally optimal extremals depending on your initial guess, and one of them is strictly worse.
-DANIEL: That's exactly what a viscosity-solutions person would predict. Non-uniqueness of extremals is the shock structure of the value function.
-NORA: The same story you know from Hamilton–Jacobi equations, showing up in a cancer model. And here's an open problem with your name on it: existence and uniqueness for that state-constrained exit-time problem, with infinite boundary data, hasn't been written down.
-DANIEL: Noted. Is there a stochastic version?
-NORA: Two of the same authors, with Wang, in 2024, made the dynamics stochastic and changed the objective: maximise the probability of succeeding within a budget of drug plus time. The remaining budget becomes a third state variable, and you get a degenerate second-order equation, parabolic only in the budget direction. It matters. From one state, the deterministic optimum succeeds within budget about half the time; the threshold-aware policy, about sixty-four per cent.
-DANIEL: So "optimal" depends heavily on whether you optimise a mean or a probability.
-NORA: Hold on to that; it comes back. One more result here, because it matters clinically. Cunningham and colleagues solved the Pontryagin problem on the actual three-type prostate model behind the first trial, with a cap on total burden. The optimum usually wasn't on-off at all. It was a dose that starts low and rises monotonically, a titration. On ten thousand virtual patients, maximum dose breached the cap in every single one. The trial's on-off rule breached it in about eighty-nine per cent. The best titration rule, in about thirty-four per cent.
-DANIEL: So the clinical rule isn't optimal even for the model that motivated it.
-NORA: Right. Keep that in mind when we get to the trial.
+## The doctor moves first
+DANIEL: Let me step back. There's a doctor making choices and a tumour responding. People like to call that a game. Is it?
+NORA: The pitch was made to clinicians in 2019, by a group that included Gatenby. It rests on an asymmetry. The doctor is the only player who thinks. The tumour doesn't plan; it evolves. But the doctor moves first and the tumour responds. That's a leader and a follower, a Stackelberg game, named after an economist who studied a market with one leading firm and others that react. And there's a pointed corollary. A fixed dose until the disease progresses means reacting after the fact. You've handed the lead to the tumour.
+DANIEL: But the follower doesn't optimise anything. Isn't this just control of a dynamical system in a game-theory costume?
+NORA: For a dose that changes over time, honestly, yes. The game language earns its keep in a simpler setting, where the doctor picks one steady dose and the tumour settles into an equilibrium, including how resistant its cells become. Compare three doctors. The first gives the maximum dose. The second tunes the dose but treats the tumour's resistance as fixed. The third tunes it knowing resistance will evolve in response. That's the leader. The leader can't do worse than the second doctor, by construction, and the whole difference between them comes down to one question: how much resistance does the dose breed?
+DANIEL: Does that matter in practice?
+NORA: In a worked example from 2025, with a quality-of-life score that penalises tumour size, resistance and the drug itself, the leader beat the second doctor, who beat maximum dose. The leader also used the lowest dose and ended with the least resistance.
+DANIEL: In mean field games, M F G, you'd call the doctor a major player and the cells a crowd of minor ones.
+NORA: It's the natural object, and a first mean field game of that kind for adaptive therapy appeared only in 2026. But keep your skepticism. Cells under selection aren't optimising agents. The follower is a population dynamic, not a crowd of rational players.
+DANIEL: Then what about the part of my world that does apply? Dynamic programming.
+NORA: Gladly. Gluzman, Scott and Vladimirsky, in 2020, took a model with three kinds of tumour cells that cooperate and cheat over shared resources. Left alone, the mix of cell types cycles round and round. Treat, and you can push it toward one of two endings: recovery, or failure. And they solved for the value function.
+DANIEL: I'd like the listener to picture the value function rather than write it down.
+NORA: Think of a map. Each point is a possible state of the tumour, a particular mix of cell types. The height there is the price of the best possible treatment from that state: the drug you'll still need, plus a charge for every day it takes. Recovery is sea level. Failure is a cliff of infinite height, because you've forbidden it. The charge for days matters, by the way. Count only drug, and you can always do slightly better by going slightly slower, so no best policy exists. And the doctor's rule is to read the map: wherever you stand, look at the slope and ask whether pushing downhill is worth the drug.
+DANIEL: For the time-to-failure goal from earlier, I suppose the map would read as the time you have left, if you play well from here.
+NORA: That's a good way to put it. A map of how much time you have left.
+DANIEL: And what does the map tell you to do?
+NORA: Something no clinician would guess. All or nothing: full dose, or none. The map is divided by switching curves, so one patient's best path can go on, off, and on again. From one starting point, maximum dose reaches recovery quickly but burns a lot of drug. The best policy takes about six times as long, at less than half the cost. And the region of states that maximum dose can never cure is much larger than the region the best feedback writes off.
+DANIEL: Does the map have creases? I'd bet on creases.
+NORA: You'd win. The value function isn't smooth. There are ridgelines where two quite different treatment paths are exactly as good. Near them, if you follow Pontryagin's necessary conditions along a single path instead, you can land on either of two candidate answers depending on your starting guess, and one is strictly worse.
+DANIEL: Which a viscosity-solutions person would predict. The non-uniqueness of candidate paths is the crease in the value function.
+NORA: The same story you know from Hamilton–Jacobi equations, in a cancer model. And the rigorous theory for this kind of problem, with a forbidden failure set, hasn't been written down. A gap with your name on it.
+DANIEL: Has anyone computed the best schedule for the model behind the actual clinical protocol?
+NORA: Yes, and it's humbling. Cunningham and colleagues took the prostate model that inspired the first trial and computed the best dosing, with a cap on how large the tumour may get. The best plan usually wasn't on-off at all. It was a dose that starts low and rises steadily. In ten thousand virtual patients, maximum dose broke the cap in every one, the trial's on-off rule in nearly nine out of ten, and the best rising-dose rule in about a third.
+DANIEL: So the clinical rule isn't optimal even for the model that motivated it. Noted.
 
-## Two strikes and many drugs
-DANIEL: Everything so far gives up on cure. Is there a version that doesn't?
-NORA: Yes, and it pulls the other way. Extinction therapy, or two-strike therapy. Gatenby, Zhang and Brown argued in 2019 from conservation ecology: species rarely go extinct from one cause. A first strike shrinks and fragments the population, and a second strike finishes it while it's small and exposed to bad luck. Clinically that means switching drugs during the response, not at progression, and continuing even with no detectable disease.
+## Two strikes
+DANIEL: Everything so far gives up on cure. Is there a version of this thinking that still aims to win outright?
+NORA: There is, and it borrows from another corner of ecology: how species go extinct. Gatenby, Zhang and Brown made the argument in 2019, drawing on conservation biology and on the extinctions humans have caused. Species rarely vanish from a single blow. Something first knocks the population down and breaks it into fragments. Then, while it's small, scattered and genetically depleted, other blows finish it off. A hard winter, a disease, plain bad luck in who survives to breed.
+DANIEL: First strike, second strike.
+NORA: Exactly. For cancer it reverses the usual practice. Normally you switch drugs when the first stops working. They say switch during the response, while the tumour is still shrinking, and keep striking even when there's nothing left to detect. Childhood leukaemia is cited as the precedent.
 DANIEL: Is that a model or a metaphor?
-NORA: The 2019 paper is explicitly verbal. No equations, no parameters. And the mathematics has to change, because a deterministic ODE never reaches zero. Extinction is an event with a probability. You need a branching process or a birth–death process.
-DANIEL: So containment and extinction don't even live in the same formalism.
-NORA: Exactly. The first analytical theory is Patil, Ahmed, Viossat and Noble, 2026. Four subpopulations: sensitive, resistant to either drug, resistant to both. The first strike runs as an ODE; from the switch onward they compute the extinction probability with evolutionary rescue theory. It's built from factors of the form e to the minus: the chance that a single lineage establishes, times the expected number of lineages that could rescue the tumour.
-DANIEL: Poisson again, like Luria–Delbrück.
-NORA: Same structure. And the main result is clean. The best time to switch is close to the nadir, the smallest size the tumour would reach if you kept giving the first drug. If you can't locate it exactly, err late.
-DANIEL: Why late?
-NORA: It's a race. During the extra time, the cells resistant to the second drug, which you haven't given yet, are still being killed by the first one. In the cases they study, that decay outweighs the build-up of doubly resistant mutants. Again, no cost of resistance is needed. With their default parameters it works for tumours up to about seven million cells, for a ninety-five per cent chance of extinction. Small, but orders of magnitude beyond single-strike cure.
-DANIEL: Did that agree with the verbal theory?
-NORA: No. Gatenby and colleagues in 2020 said strike well before the nadir. Patil and colleagues trace the disagreement to assumptions: the earlier model had an Allee effect, where growth turns negative at low density even for fully resistant cells. Nobody knows how strong Allee effects are in real tumours. So it's a parameter question, not a matter of taste.
-DANIEL: Here's what strikes me. Containment wants the burden high, because competition is strongest when it's crowded. Extinction wants it low, because accidents only matter when the population is small.
-NORA: And nobody has written down a single control problem in which those are two regimes, with a computed boundary between them. A controlled density-dependent branching process, say, or large deviations for the controlled ODE. That's one of the best open problems in this whole area. And it matters, because, as Hansen and Read point out, you have to choose up front. A failed attempt at cure can leave a resistant population too large to contain.
-DANIEL: What about more than one drug?
-NORA: With n drugs there are two to the n on-off combinations at every decision. West and colleagues, in 2020, worked on the replicator simplex for the three prostate cell types, where each treatment gives a different vector field. They look for evolutionary cycles, schedules that bring the composition back to where it started. And two treatments define an absorbing region you can't leave without a third.
-DANIEL: Is that optimal control?
-NORA: No, and they say so. The cycles are found by inspection, nothing is optimised, and because it's all in relative frequencies, tumour volume is thrown away. Frequencies alone can't tell you whether a cycle is tolerable. A feedback law over those two to the n choices, with volume included, hasn't been computed.
+NORA: The 2019 paper is explicitly verbal. No equations, no parameters. And the mathematics has to change, because a smooth deterministic model never reaches zero. The population gets small, but never exactly none. Extinction is an event with a probability. You need a model in which cells are counted one by one, and births and deaths are random.
+DANIEL: So containment and extinction don't even live in the same kind of mathematics.
+NORA: That's the deep point. One maximises a time in a deterministic world. The other maximises a probability in a random one. The first real theory of two strikes came this year, from Patil, Ahmed, Viossat and Noble. They computed the chance that the tumour dies out once the second drug arrives, using evolutionary rescue theory: the chance that some resistant lineage establishes itself and rescues the tumour.
+DANIEL: And when should you switch?
+NORA: Close to the low point, the smallest size the tumour would reach if you kept giving the first drug. And if you can't find it exactly, err late rather than early.
+DANIEL: Why late? Instinct says hit them while they're reeling.
+NORA: It's a race. The cells that resist the second drug, the one you haven't used yet, are still being killed by the first, so every extra day thins them out. Meanwhile a few cells may become resistant to both. In the cases they studied, the thinning wins. A sobering detail: the best moment to switch typically comes when the tumour is probably too small to see. With their default parameters, it works for tumours up to about seven million cells, for a ninety-five per cent chance of extinction. Small next to a billion. But orders of magnitude beyond what one drug alone can cure. And no cost of resistance is needed.
+DANIEL: Did the mathematics agree with the verbal theory?
+NORA: No, and I love that it didn't. The earlier work said strike well before the low point. The new analysis says at it. They traced the disagreement to an assumption. The earlier model had a strong Allee effect, where a population that becomes sparse starts shrinking on its own, even if its cells are resistant. Build that in, and early strikes look better. Nobody knows how strong the effect is in real tumours. So it's a question about something measurable, not a matter of taste.
+DANIEL: Here's what strikes me. Containment wants the tumour big, because crowding is the brake. Extinction wants it small, because bad luck only matters for small populations.
+NORA: And nobody has written the single problem in which contain and extinguish are two regimes of one strategy, with the boundary between them computed. It's one of the best open problems in the area, and it isn't academic. Hansen and Read point out that you have to choose up front, because a failed attempt at cure can leave a resistant population too large to contain. With several drugs it only gets harder: every extra drug doubles the on-off combinations, and no real feedback rule for many drugs has been computed.
 
 ## What the trials show
 DANIEL: Let's get to patients. What actually happened in the clinic?
-NORA: The flagship is Zhang, Cunningham, Brown and Gatenby, 2017, in Nature Communications. Metastatic castration-resistant prostate cancer, and the drug abiraterone. The biomarker is P S A, prostate-specific antigen, which roughly tracks the total number of tumour cells. The rule: stop abiraterone once P S A falls below half of its pre-treatment baseline, and restart when it climbs back to baseline.
-DANIEL: That's a thermostat, not an optimal control.
-NORA: It's a fixed threshold rule on one scalar measurement, chosen because it's practical. It was motivated by a three-type competition model whose competition coefficients were set from inequalities and expert judgement, not measured. In the interim report, ten of eleven patients were still on trial. Median time to progression hadn't been reached, so it was reported as at least twenty-seven months. And the average cumulative dose was forty-seven per cent of standard care.
-DANIEL: Less than half the drug. That alone sounds like a win.
-NORA: The dose reduction is the least controversial part. Then the 2022 update, in eLife, compared seventeen adaptive patients with sixteen contemporaneous patients on standard care. Median time to progression, thirty-three and a half months against about fourteen. Median overall survival, about fifty-eight and a half months against about thirty-one.
+NORA: The flagship is a prostate cancer study published in 2017 by Zhang, Cunningham, Brown and Gatenby. The men had metastatic castration-resistant prostate cancer, meaning it had spread and kept growing with testosterone suppressed, and they took a drug called abiraterone. What you can measure is a blood marker, P S A, prostate-specific antigen, which roughly tracks the number of tumour cells. The rule was a thermostat. Stop the drug once the marker falls below half its starting level. Restart when it climbs back.
+DANIEL: A thermostat isn't an optimal control.
+NORA: No. It's a threshold rule, chosen because it's practical, motivated by a model whose competition strengths were set by judgement, not measured. In the first report, ten of eleven men were still on the trial. The typical time to progression hadn't been reached, so it was reported as at least twenty-seven months. And on average they'd had less than half the standard amount of drug.
+DANIEL: About half the usual drug. The cold open.
+NORA: And the least controversial part. The 2022 update compared seventeen men treated adaptively with sixteen from the same period who had also responded and then stayed on standard dosing. Median time to progression, thirty-three and a half months against about fourteen. Median survival, fifty-eight and a half months against about thirty-one.
 DANIEL: Those are huge differences. What's the catch?
-NORA: Several. It's not randomised. Entry required an earlier P S A decline of at least fifty per cent, so the cohort was pre-selected for responders. A critique by Mistry pointed out that baseline prognostic factors weren't reported for either group, so you can't adjust for them, and that comparing with a large phase three cohort of treatment-naive patients is invalid. Its conclusion: evidence of superiority over continuous therapy doesn't exist yet.
-DANIEL: And the thing from the cold open.
-NORA: Right. Refitting their model to the trial data, the sensitive cells suppress the resistant cells about six times as strongly as the reverse, where the pre-trial model had assumed about two to one. Their simulations then said a shallower trigger, stopping after only a twenty per cent decline, would have done better, and waiting for an eighty per cent decline would have done worse.
-DANIEL: Which is the containment prediction.
-NORA: It is. But put your skeptic's hat on.
-DANIEL: Gladly. The coefficient that carries the conclusion was estimated from the outcome it's being used to explain.
-NORA: That's the problem. It was also held identical across patients, although the outcome is very sensitive to it. The eLife referees said so, and the authors agreed the ratio probably varies, while defending global estimation as a necessity. And the only observable is one number, P S A. Which parameters you can even identify from one such trajectory under on-off control hasn't been worked out.
+NORA: Several. It wasn't randomised. To enter, a man's marker had to have already fallen by at least half, so the group was selected for responders. A critique by Mistry pointed out that the usual measures of how ill patients were at the start weren't reported for either group, so you can't adjust for them, and that comparing with a big earlier trial, whose patients hadn't been pre-selected that way, is invalid. Its conclusion: evidence that adaptive therapy beats continuous therapy doesn't exist yet.
+DANIEL: And treating too hard?
+NORA: Refitting their model to the trial's patients, the team found that sensitive cells suppress resistant ones about six times as strongly as the reverse, where they had assumed about two to one. Their simulations then said a shallower trigger, stopping after only a twenty per cent fall, would have done better, and waiting for an eighty per cent fall would have done worse.
+DANIEL: Which is the containment prediction. Less killing, more brake. But the number carrying that conclusion was estimated from the very outcomes it's being used to explain.
+NORA: That's the problem. It was also held the same for every patient, though the outcome is very sensitive to it. The journal's referees raised exactly that. The authors agreed it probably varies between patients, and defended one shared value as a necessity. And everything is seen through one number in the blood. Which features of a tumour you can even recover from that one reading, under on-off treatment, nobody has worked out.
 DANIEL: So is the theory falsifiable, as practised?
-NORA: The core hypothesis is. If extra sensitive cells don't slow resistant growth, containment loses its rationale, and that's a claim about how cells interact, testable in principle without any trial. What's weak is the patient-level fitting. A prostate model calibrated to repeated P S A from seventy patients reported about eighty-nine per cent accuracy predicting each patient's resistance, under cross-validation. But that's prediction, not a randomised comparison.
+NORA: The core hypothesis is. If extra sensitive cells don't slow the resistant ones, containment loses its reason to exist, and that's a claim about how cells interact, testable in principle without any trial. What's weak is fitting individual patients. One prostate model, calibrated on repeated marker readings from seventy patients, predicted each patient's resistance with about eighty-nine per cent accuracy on patients left out of the fit. But a prediction is not a randomised comparison.
 DANIEL: Is there a randomised comparison?
-NORA: The first is ANZadapt: phase two, eighty-four patients, randomised between adaptive and continuous abiraterone or enzalutamide, started in November 2022. As far as I know, no result has been reported yet. And one cautionary tale: an adaptive trial in metastatic thyroid cancer was suspended, partly because a patient became symptomatic, and the biomarker proved unreliable at high burden.
-DANIEL: Which is exactly the regime containment deliberately puts you in.
-NORA: Exactly. Both failure modes containment risks showed up in one trial.
+NORA: The first is called ANZadapt. Phase two, eighty-four men, randomised between adaptive and continuous hormone treatment, started in November 2022. As far as the sources go, no result has been reported. And one cautionary tale. An adaptive trial in thyroid cancer that had spread was suspended, partly because a patient developed symptoms, and partly because the marker became unreliable when the tumour was large.
+DANIEL: Which is exactly where containment deliberately keeps you.
+NORA: Exactly. Both ways containment can go wrong showed up in one trial.
 
-## Who is optimising what
-DANIEL: Here's what bothers me most. Time to progression is a modelling convenience. Is it what the patient wants?
-NORA: That's Mistry's second critique, and it's the one a control theorist should care about. Add a survival layer: the patient has a hazard of death that increases with tumour burden, and survival to time T is e to the minus the integrated hazard. Containment holds the burden high on purpose. Time to threshold rewards that. The cumulative hazard charges for every day spent there.
-DANIEL: So the same policy can win on one functional and lose on the other.
-NORA: In the same kind of two-type toy model, with illustrative parameters and a hazard proportional to burden, an adaptive rule delays reaching a threshold from twenty-nine to forty-two time units. But at time twelve its cumulative hazard is about five times larger, because maximum dosing first drives the burden far below its starting value.
-DANIEL: So it doesn't refute containment. It says the ranking of policies is a functional of the objective.
-NORA: Exactly. And the literature optimises at least four functionals on essentially one model: time to progression, distance to a target equilibrium under a burden cap, probability of success within a budget, and cumulative hazard. The optima differ. And there's no theorem of the form: if the hazard is convex in burden, containment is optimal, and if not, not.
-DANIEL: So that's what "optimal" means when the model is uncertain. You're uncertain about the parameters and about the objective.
-NORA: And about the state. Every H J B policy we discussed assumes you know the composition exactly. In practice you see one scalar marker, and no filtering formulation coupled to a cancer model has appeared. Meanwhile Phan and colleagues kept the on-off structure but optimised its two thresholds, with parameters fitted to thirty-two patients from the prostate cohort. The optimum: restart at ninety per cent of a threshold, stop at ninety per cent of the restart level. High-level, tight control.
-DANIEL: The opposite of halving the marker.
-NORA: The opposite. And they frame it as a Stackelberg game.
-DANIEL: I'm suspicious of that framing. Is the tumour a player?
-NORA: Fair suspicion. The pitch, made to clinicians in 2019, is that the physician is the only rational player and moves first, while the tumour responds by evolution. So the solution concept is Stackelberg, leader and follower, not Nash. A fixed dose until progression cedes leadership.
-DANIEL: But if the follower doesn't optimise, isn't this just control of a dynamical system wearing a game-theory costume?
-NORA: For a time-varying dose, yes. The follower is a known ODE, so the leader's problem is ordinary optimal control. The game language earns its keep in the static version, from Stein and colleagues in 2023. The leader picks a constant dose, and the tumour settles at an equilibrium with its resistance trait at an evolutionarily stable strategy. A naive leader gives maximum dose. A Nash leader optimises with the trait held fixed. A Stackelberg leader optimises along the whole curve of stable traits, anticipating how resistance responds to the dose.
-DANIEL: And Stackelberg can't do worse, since the Nash point lies on that curve.
-NORA: By construction. And comparing first-order conditions, the whole difference between the two is one term: the derivative of the equilibrium resistance level with respect to dose. How much resistance the dose breeds. In a worked example by Salvioli and colleagues, Stackelberg beats Nash beats maximum dose on a quality-of-life objective, with the lowest dose and the lowest resistance. At high doses the sensitive cells die out at equilibrium and the resistant burden grows: competitive release again, seen at equilibrium instead of in time.
-DANIEL: And the mean field game version? Cells as a continuum of minor players, the physician as a major player. A mean field game, M F G.
-NORA: That's the natural object, and the cancer literature didn't use that language until 2026, when a first Stackelberg mean field game for adaptive therapy appeared. Though honestly, cells following a gradient flow aren't playing a game in the M F G sense. The follower is a population dynamic, not a crowd of optimisers.
-DANIEL: So what could a mathematician actually contribute? Not one who wants to become a biologist. One who stays a mathematician.
-NORA: Quite a lot. Prove, under explicit hypotheses on the growth rates, when containment is a boundary arc and when a singular arc, low steady dosing, wins instead. Give existence and uniqueness for that exit-time H J B with infinite boundary data. Characterise controllable sets in three dimensions, where incurable regions are only seen numerically. Prove comparative statics across objectives. Formulate the partially observed problem. And write the one control problem that contains both containment and extinction.
-DANIEL: Most of that is the toolkit of someone who does Hamilton–Jacobi equations for a living.
-NORA: That's rather the point.
+## Optimal for whom
+DANIEL: Here's what bothers me most. Time to progression is convenient to optimise. Is it what the patient wants?
+NORA: That's Mistry's second critique, and it's the one a control theorist should care about. Suppose every day with a big tumour carries some risk of dying, and the bigger the tumour, the bigger the risk. Then what matters isn't only when the tumour crosses a line. It's the risk you pile up along the way. Containment keeps the tumour big on purpose. Time to progression rewards that. Accumulated risk charges you for every day of it.
+DANIEL: So one policy can win on one score and lose on the other.
+NORA: In the same kind of two-cell toy model, with made-up numbers, an adaptive rule delayed crossing a threshold by nearly half. But a dozen time units in, the risk it had piled up was about five times larger, because maximum dosing first drives the tumour far below where it started.
+DANIEL: So it doesn't refute containment. It says the ranking depends on the goal.
+NORA: Exactly. And the field has optimised at least four goals on essentially the same models. Delay progression, and containment wins. Stay near a target state under a size cap, and you get the slowly rising dose. Maximise the chance of success within a budget of drug and time, and you get yet another rule, which in one study raised that chance from about half to nearly sixty-four per cent. Minimise accumulated risk, and continuous dosing can come out ahead.
+DANIEL: Four goals, four answers. Is there a theorem that sorts them?
+NORA: None. Nothing of the form: if the risk rises fast enough with tumour size, containment loses. That's a question about how the best policy moves when you change what you pay for, with the dynamics held fixed. And every one of these policies assumes you know the tumour's makeup exactly, when in the clinic you see one number in the blood. That version, where the doctor must infer the state while controlling it, is still open.
+DANIEL: So, optimal for whom? The person counting months to progression, the person counting accumulated risk, or the patient, who may care most about how they feel from one week to the next?
+NORA: The honest answer is that biology has supplied the dynamics, more or less. It hasn't told us what to optimise. That has to come from patients and doctors. What the mathematics can do is show how much the answer depends on the choice.
 
 ## Wrap-up
-DANIEL: Let me try to land this. Three things to remember. First: the drug can't touch the resistant cells, so your only lever on them is how many sensitive cells you leave alive. Kill too well and you hand the tumour to the resistant clone. That's competitive release.
-NORA: Second: containment is a theorem, not a slogan, under one monotone hypothesis. More sensitive cells, slower resistant growth. No cost of resistance required. And the gain is largest for big tumours with rare resistance.
-DANIEL: Third: the clinical evidence is promising and not settled. One small, non-randomised prostate cohort, selected for responders, with the key competition coefficient fitted after the fact. The first randomised trial hasn't reported. And "optimal" depends on the objective. Time to progression, survival and probability of success can rank the same policies differently.
-NORA: And the open question I'd leave you with: contain or extinguish. One strategy wants the burden high, the other wants it low, and nobody has written the single problem in which the choice between them is computed rather than argued.
-DANIEL: To go deeper, the notes behind this episode are in the app: adaptive therapy origins, for the history; adaptive therapy as optimal control, for the toy model and the bound; containment theorems; H J B on the simplex; extinction therapy; and the trial evidence note, for the critiques.
+DANIEL: Let me land this. If there's one idea to keep, it's this. The drug can't touch the resistant cells. Their only brake is their sensitive neighbours. Kill too well and you take your own foot off the brake, and hand the field to the resistant clone.
+NORA: And it's more than a story. Under one clear hypothesis, that more sensitive cells never speed up the resistant ones, holding the tumour steady beats every other schedule at delaying progression, and the all-out schedule is the worst. With the honest caveat that sensitive cells also make new resistant ones. The evidence in patients is promising and unsettled: one small study, not randomised, selected for responders, with its key number fitted after the fact, and a randomised trial that hasn't reported.
+DANIEL: The open question I'll leave you with is the one we ended on. What should "optimal" even mean here? And its sharpest form, contain or extinguish, has to be decided before treatment starts, though nobody has written the problem in which that choice is computed rather than argued.
+NORA: And for the machinery, the two-cell model, the limit on how long any schedule can last, the exact hypothesis of the theorem and the equation behind the map, see Daniel's companion article.
 [pause 1]
-DANIEL: So. The doctor's job is to keep some cancer cells alive.
+DANIEL: So. Part of the doctor's job may be keeping some cancer cells alive.
 NORA: Some of them. For as long as they're on your side.
 DANIEL: Thanks, Nora. This has been Mean Field.

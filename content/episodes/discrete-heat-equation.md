@@ -1,178 +1,156 @@
 ---
-title: The discrete heat equation
-subtitle: Markov chains as the PDE world in miniature, from gambler's ruin to seven shuffles
+title: Will the drunkard get home?
+subtitle: Markov chains as a heat equation you can compute by hand, from a gambler's luck to seven shuffles
 date: 2026-11-28
 notes: [markov-chain-basics, hitting-times-and-harmonic-functions, moran-fixation-probability, stationary-distributions-and-ergodic-theorem, mixing-times-and-spectral-gap, random-walks-on-lattices-and-graphs, continuous-time-markov-chains, markov-chain-monte-carlo]
 article: discrete-heat-equation
 description: |
-  Daniel and Nora read Markov chains as a discrete copy of elliptic and parabolic PDE: P minus the identity
-  is a generator, hitting probabilities solve a Dirichlet problem (gambler's ruin, Moran fixation), the
-  master equation is a discrete Fokker–Planck equation, detailed balance is self-adjointness, and the
-  spectral gap is a Poincaré constant. Along the way: why a random walk comes home in two dimensions but not
-  in three, what a circuit of resistors has to do with it, why seven riffle shuffles, what "equilibrium"
-  really means, and how MCMC runs the whole theory backwards.
+  Daniel and Nora tell the story of Markov chains as the PDE world in miniature. Why a random walker always
+  finds its way home on a city grid but may be lost for good in three dimensions. Why a gambler's chances
+  behave like the temperature in a rod, and why bold play beats timid play at roulette. How a circuit of
+  resistors hides the geometry of a random walk. What "equilibrium" means when probability is still flowing
+  in circles. Why a deck of cards becomes random almost all at once, around seven shuffles. And how Markov
+  chain Monte Carlo runs the whole theory backwards. The formulas are in the companion article.
 ---
 
 ## Cold open
-NORA: Here's a fact that should bother a PDE person. Put a walker at the origin of the integer lattice. Every second it steps to one of its neighbours, chosen uniformly at random. In one dimension, or in two, it comes back to the origin. Not with high probability. With probability one.
-DANIEL: And in three?
-NORA: In three dimensions it comes back with probability about thirty-four percent. Two times out of three, it wanders off and never returns. There's a line probabilists like to quote about this. A drunk man will find his way home, but a drunk bird may not.
-DANIEL: So the bird is lost because it has one more direction to be lost in.
-NORA: That's the slogan. The theorem is about whether a certain series diverges, and that series adds up the heat kernel at the origin over all time. By the end of today I want you to feel why two is the borderline. And to see that you get the same answer from a circuit of resistors.
+NORA: Picture a man who has had far too much to drink, trying to get home through a city laid out on a perfect grid. At every corner he picks one of the four directions at random. No memory, no plan. Here's the surprising part. He gets home. Not probably. Certainly, if you're willing to wait.
+DANIEL: However far away he starts?
+NORA: However far. Now give him wings. A drunk bird, flapping off each second in a random direction: north, south, east, west, up or down. The bird makes it back to its nest only about a third of the time. Two times out of three, it never returns.
+DANIEL: So one extra dimension is the difference between home and lost forever.
+NORA: Probabilists have a saying for it. A drunk man will find his way home, but a drunk bird may get lost forever. You'll often see it credited to the mathematician Shizuo Kakutani, though nobody seems quite sure where it started. The theorem behind it is better documented. George Pólya proved it in nineteen twenty-one. By the end I'd like you to feel why two is the borderline, and to watch the same answer fall out of a circuit of resistors.
 [pause 1.5]
 
-## A heat equation you can do by hand
-DANIEL: This is Mean Field, long conversations about the mathematics underneath economics, biology and machine learning. I'm Daniel. With me is Nora, a mathematician who has worked across probability, PDE, economics and biology. Today's topic is Markov chains, and the claim I want to test is that a Markov chain is the PDE world in miniature. Nora, is that a theorem or a slogan?
-NORA: It's more literal than people expect. You have a state space, finite or countable, and a transition matrix P. The entry P of x y is the probability of jumping from x to y in one step, so every row sums to one. But the key object isn't P. It's P minus the identity. Apply it to a function f, and at the point x you get the sum over y of P of x y times f of y minus f of x. The expected change of f in one step. Call it L, the discrete generator.
-DANIEL: What is it for the simple walk on the integers?
-NORA: One half of f at x plus one, minus two f at x, plus f at x minus one. Half the second difference. A discrete Laplacian with a one half in front, exactly like the generator of Brownian motion.
-DANIEL: Let me push. Renaming P minus I a generator is cheap. What do I actually get?
-NORA: Both Kolmogorov equations, for a start. Let u n of x be the expected value of f of X n, started from x. Then u n plus one minus u n is L applied to u n: the backward equation. The law of the chain gets multiplied by P on the right, so its increment is the law times P minus I: the forward equation, a discrete Fokker–Planck. And you get Dynkin's formula, a discrete Itô formula. f of X n, minus f of X zero, minus the sum of L f along the path, is a martingale.
-DANIEL: You said more literal than people expect. Where's the literal part?
-NORA: Take the heat equation on a grid and use the explicit Euler scheme, the five-point stencil in two dimensions. The stability condition says the diffusion coefficient times the time step over h squared is at most one over two d, where d is the dimension. Now sit exactly at that limit. The centre coefficient vanishes, and each of the two d neighbours gets weight one over two d. That update is the simple random walk. The scheme is the transition matrix.
-DANIEL: So the stability condition is the condition that the weights are probabilities.
-NORA: That's exactly it. In general, a monotone explicit scheme, with nonnegative coefficients that sum to one, is the transition matrix of a Markov chain. That's the idea behind the Kushner–Dupuis method for Hamilton–Jacobi–Bellman equations: the scheme is a controlled chain, and its value function is your numerical solution.
-DANIEL: Here's what bothers me philosophically. The heat equation is deterministic. The scheme is deterministic. Where did the randomness come from, and is it doing any work?
-NORA: The equation for u is deterministic, and so is the equation for the law. The randomness lives in a representation. u at x is an average over random paths that start at x. Any positive operator that preserves constants is an averaging operator, and you can read an average as an expectation.
-DANIEL: So it's a change of language.
-NORA: A change of language that gives you new arguments. Paths can be stopped at random times. Two copies can be coupled, run side by side until they meet. None of that is natural if all you have is a matrix. Later we'll see a convergence proof that amounts to "two walkers meet," and a mixing bound that is the coupon collector problem. The randomness isn't in the equation. It's in the proof.
+## The random walk hiding in the heat equation
+DANIEL: This is Mean Field, long conversations about the mathematics underneath economics, biology and machine learning. I'm Daniel, and with me is Nora, a mathematician who has worked across probability, PDE, economics and biology. Today's subject is Markov chains, and I want to test a claim I keep hearing: that a Markov chain is the world of partial differential equations in miniature. Nora, is that a theorem or a slogan?
+NORA: First, what a Markov chain is, because the idea is very plain. A system sits in one of a list of states: a street corner, a gambler's bankroll, the order of a deck of cards. At each tick it jumps to a new state at random, and the odds depend only on where it is now, not on how it got there. The past matters only through the present.
+DANIEL: Memoryless wandering.
+NORA: Yes. And here's the moment that made the slogan literal for me. Take the heat equation on a grid and solve it with the simplest explicit scheme, the one everyone writes on a whiteboard. Each new temperature is a weighted blend of the old temperature at that point and at its neighbours. Now push the time step right up to the edge of stability. At exactly that edge, the point's own old value drops out, and the new temperature is simply the average of its neighbours.
+DANIEL: And an average of the neighbours is...
+NORA: A random walk. Read the weights as probabilities: step to each neighbour with equal chance. The numerical scheme and the drunkard are the same object.
+DANIEL: So the stability condition is really the condition that the weights can be read as probabilities.
+NORA: For this scheme, exactly. Take a smaller time step and you still have a chain, a lazy walker who sometimes stays put. Take a larger one and the centre weight turns negative, the update stops being an average, and the scheme blows up. More generally, any explicit scheme whose weights are nonnegative and add up to one is a Markov chain in disguise. Kushner and Dupuis built a whole method for Hamilton–Jacobi–Bellman equations on this: the scheme is a controlled random walk, and its value function is your numerical answer.
+DANIEL: That's home territory for me. Monotone schemes are the ones you can prove converge to viscosity solutions.
+NORA: And it's the same monotonicity. The property that makes the convergence proof work is the property that lets you read the scheme as a random walk.
+DANIEL: Let me push on the philosophy, though. The heat equation is deterministic. So is the scheme. Where does randomness come in, and does it do any work?
+NORA: It does work, but not in the equation. Any averaging operator can be read as an expectation. The temperature at a point after a hundred steps is the average starting temperature wherever a walker released from that point ends up after a hundred steps. That's only a change of language, but it gives you new moves. You can stop a walker the first time it touches the boundary. You can run two walkers side by side and wait for them to meet. The randomness isn't in the equation. It's in the proof.
+DANIEL: And the rest of the dictionary?
+NORA: Expected values evolve by a backward heat equation. The distribution itself evolves by a discrete Fokker–Planck equation. Nearly every object in parabolic and elliptic PDE has a twin here, and on a finite state space you can compute each one by hand.
+DANIEL: Which is also what a mean field game looks like when the players have only finitely many states.
+NORA: Exactly. But today I want to stay with the simplest chains, because each of them comes with a story.
 
-## Harmonic functions and the gambler
-DANIEL: Let's do boundary value problems. What's the discrete Dirichlet problem?
-NORA: Pick a target set A, the boundary, and call everything else D, the domain. Let h of x be the probability, starting from x, of ever hitting A. Condition on the first step: h at x is the average of h over where you land, the sum over y of P of x y times h of y. So h is harmonic in D and equal to one on A. That's first-step analysis.
-DANIEL: And expected hitting times?
-NORA: Same move. Call the expected time to hit A k of x. One step costs one unit of time, so k is one plus the average of k over where you land. In other words, I minus P applied to k equals one in D, with k equal to zero on A. A discrete Poisson problem, the analogue of minus L u equals one for the expected exit time of a diffusion.
-DANIEL: Give me the textbook example.
-NORA: Fair gambler's ruin. You have x dollars. You bet one dollar at a time on a fair coin, and you stop at zero or at N. Harmonic means the second difference vanishes, so h is linear. The probability of reaching N is x over N. For the duration, the second difference of k is minus two, so k is quadratic. The expected duration is x times N minus x.
-DANIEL: Numbers?
-NORA: Start with fifty dollars and aim for a hundred. You make it half the time, and the game lasts fifty times fifty, two thousand five hundred bets, on average.
-DANIEL: Those are the Brownian answers on the interval from zero to N.
-NORA: Exactly, not approximately, because second differences are exact on quadratics. Even the matrix of expected visits before absorption is the Dirichlet Green's function of the interval, sampled at the lattice points.
-DANIEL: Now make the coin unfair.
-NORA: This is where intuition fails. American roulette, betting on red. You win each bet with probability eighteen over thirty-eight, about forty-seven percent. Same fifty dollars, same goal. Betting one dollar at a time, your chance of reaching a hundred is about half a percent.
-DANIEL: Half a percent?
-NORA: About zero point five one percent, and the game lasts about nine hundred and forty bets on average. Bet ten dollars at a time and it's about thirty-seven percent. Put the whole fifty on one spin and it's forty-seven percent.
-DANIEL: But every bet has the same expected loss per dollar. Why should the stake matter?
-NORA: Equal expected loss per dollar doesn't make the hitting probabilities equal. With small stakes you need many steps to cover the distance, and the negative drift gets all those steps to act. In a subfair game, bold play beats timid play. Over n steps the drift costs you order n, and the fluctuations only buy you order root n.
-DANIEL: Is the solution unique? In PDE I'd want a maximum principle.
-NORA: You have one. If D is finite and A can be reached from every point of D, a subharmonic function can't exceed its boundary values inside. The proof is one line. At an interior maximum, u is at most the average of its neighbours, and they're all at most the maximum, so they're all maxima too. Follow a path to the boundary, and you get a contradiction.
-DANIEL: And if D is infinite?
-NORA: Then uniqueness fails, and that's instructive. Take a walk on the nonnegative integers that steps up with probability two thirds and down with probability one third, absorbed at zero. The ruin probability is harmonic away from zero and equals one at zero. The constant one solves that. So does one half to the power x. Both are nonnegative, with the right boundary value.
-DANIEL: Which one is the ruin probability?
-NORA: The theorem says the minimal nonnegative solution. So one half to the x. Start at two, and you're ruined with probability one quarter. "Minimal" is doing the job of a boundary condition at infinity. The equation alone doesn't know what happens out there. You have to tell it.
+## The gambler's luck is a temperature
+DANIEL: Give me a story, then. Where does a chain start to look like an elliptic problem?
+NORA: In a casino. A gambler walks in with fifty dollars and wants to leave with a hundred. She bets a dollar at a time on a fair coin and stops at a hundred or when she's broke. What's her chance of leaving rich?
+DANIEL: By symmetry, a half.
+NORA: Right. Now ask for her chance from every possible bankroll. Take forty dollars. After one bet she has forty-one or thirty-nine, with even odds. So her chance from forty is the average of her chances from the two neighbouring bankrolls.
+DANIEL: The average of the neighbours again.
+NORA: Again. A function whose value everywhere is the average of its neighbours is called harmonic. It's what temperature does in a rod at equilibrium, with one end held hot and the other cold. Here the ends are fixed too: certain success at a hundred dollars, certain failure at zero. So the gambler's chance is the steady temperature of that rod. A straight line. From forty dollars, forty percent.
+DANIEL: That trick of looking one step ahead. Is that the whole method?
+NORA: Very nearly. Probabilists call it first-step analysis. Ask instead how long the game lasts on average, and the same trick hands you a Poisson problem instead of a Laplace problem. From fifty dollars, the fair game lasts two thousand five hundred bets on average. These aren't approximations to the Brownian answers. They're exact, because a discrete second difference is exact on straight lines and parabolas.
+DANIEL: Now make the casino behave like a casino.
+NORA: American roulette, betting on red. You win each bet a little less than half the time, about forty-seven percent. Same gambler, same fifty dollars, same goal. Betting one dollar at a time, her chance of reaching a hundred is about half a percent.
+DANIEL: Half a percent? From a game that's only slightly unfair?
+NORA: Half a percent. Bet ten dollars at a time and it climbs to about thirty-seven percent. Put the whole fifty on a single spin and it's forty-seven.
+DANIEL: But every bet loses the same amount per dollar on average. Why should the size of the stake matter?
+NORA: Because the stake decides how many steps the house edge gets to act. Think of the edge as a steady headwind and the luck as gusts. Over many small bets the wind keeps pushing, while the gusts mostly cancel each other out. One bold bet gives the wind a single chance. So in a game tilted against you, bold play beats timid play. The full table is in the article.
+DANIEL: Good advice. But when I have harmonic functions, I want a maximum principle.
+NORA: You get one, with the proof you already know. At an interior peak, the value is the average of the neighbours and none of them is higher, so they all sit at the peak too. Walk toward the boundary and the peak spreads all the way out. So on a finite set, the boundary values pin the solution down.
+DANIEL: What if the bank has no upper limit?
+NORA: Then it gets instructive. Give her a game tilted in her favour, with no target, playing until she's broke, if ever. Her chance of ruin is still an average of its neighbours, and ruin at zero is still certain. But now two different solutions fit. One says she's ruined for sure. The other says her chance of ruin fades as her bankroll grows.
+DANIEL: And the truth?
+NORA: The fading one. The true probability is the smallest nonnegative solution. That word "smallest" is quietly doing the job of a boundary condition at infinity, just as you'd need one for an exterior problem.
 DANIEL: You promised me some biology.
-NORA: The Moran process. A population of fixed size N with two types. At each step one individual reproduces, chosen with probability proportional to fitness, and one chosen uniformly at random dies. The count of one type is a birth–death chain with both ends absorbing. So without mutation the population ends up all one type, with probability one, even when the replicator equation has a stable mixed equilibrium. Drift destroys coexistence.
-DANIEL: And the chance that a single mutant takes over is a hitting probability.
-NORA: Gambler's ruin with odds that change from state to state. With no selection it's the fair game started from one, so the answer is one over N. Selection favours a type when its fixation probability beats one over N. And small populations can be stark. Take a Stag Hunt with four players, where hunting stag alone pays zero. A lone stag hunter has fitness zero, so it's never chosen to reproduce. Its fixation probability is exactly zero. A single hare mutant among stag hunters fixes with probability zero point four, against the neutral one quarter.
+NORA: Evolution is a gambler too. Take a population of fixed size, the Moran process. At each step one individual reproduces, with odds favouring the fitter type, and a random individual dies to make room. The number of mutants wanders up and down like a bankroll, and both ends, none and all, are absorbing. So without new mutations the population always ends up all one type, even when the deterministic replicator equation predicts a stable mixture. Chance destroys coexistence.
+DANIEL: And a single mutant's chance of taking over is the gambler's chance of breaking the bank.
+NORA: Exactly that. With no selection, a lone mutant's chance is one in the population size, because every individual is equally likely to become everyone's ancestor. That's the yardstick: selection favours a type when it beats those odds. And small populations can be stark. In a four-player Stag Hunt, a lone stag hunter earns nothing, never reproduces, and has exactly zero chance of taking over.
 
 ## Why the bird gets lost
-DANIEL: Back to the cold open. Why does dimension decide whether the walker comes home?
-NORA: First a clean criterion. Count visits to the origin. Say a return happens with probability f. By the strong Markov property, each return is a fresh start, so the number of visits is geometric, with mean one over one minus f. So the walk is recurrent exactly when the expected number of visits is infinite. And that's the sum over n of the probability of being at the origin at time n.
-DANIEL: The Green's function at the origin.
-NORA: Yes. Now the local central limit theorem. After n steps the walk is spread over a ball of radius about root n, which holds about n to the power d over two sites. So the chance of being at the origin is about one over n to the d over two. Sum over n. It diverges in dimensions one and two, and converges in three and higher. That's Pólya's theorem, from nineteen twenty-one.
-DANIEL: Which is the heat kernel at the origin, t to the minus d over two, integrated in time.
-NORA: And Brownian motion has the same dichotomy. It keeps coming back near its start in the plane, and it escapes in three dimensions and up.
-DANIEL: Where does thirty-four percent come from?
-NORA: In three dimensions, the expected number of visits to the origin, counting time zero, is about one point five one six. That's one over one minus f. So the return probability is one minus one over one point five one six, which is about zero point three four.
-DANIEL: And two dimensions is borderline.
-NORA: Very. The chance of being back at time two n is about one over pi n. Sum that, and the expected number of returns grows like the logarithm of time, divided by pi. Recurrent, but only just. One dimension has its own twist. You return with probability one, but the expected time to return is infinite. Null recurrence.
-DANIEL: Is this about the lattice or about dimension? If I allow diagonal steps, does anything change?
-NORA: Nothing. Recurrence is a large-scale property. Every mean-zero walk on the plane lattice with finite variance that genuinely uses both directions is recurrent. Local geometry washes out. What matters is how volume grows far away.
-DANIEL: You also promised resistors.
-NORA: My favourite dictionary. Put a resistor on every edge. Hold one vertex, a, at one volt and another, z, at zero. Kirchhoff's law says the voltage at every other vertex is a weighted average of its neighbours. That's harmonicity. So the voltage at x is the probability, starting from x, of hitting a before z.
-DANIEL: And recurrence?
-NORA: The probability of escaping far away before coming back is controlled by the effective conductance to infinity. The walk is recurrent if and only if the effective resistance from a point to infinity is infinite.
-DANIEL: Let me guess. In two dimensions it diverges like a logarithm.
-NORA: And you can see it with no computation. Take the square boxes around the origin. Short together all the vertices on the boundary of each box. Rayleigh's monotonicity principle says shorting can only lower the resistance. Between the boundary of box k and box k plus one there are eight k plus four edges, now in parallel, and the layers are in series. So the resistance is at least the sum of one over eight k plus four. That's a harmonic series. It diverges.
-DANIEL: And in three dimensions?
-NORA: Send a unit current out radially. Across the sphere of radius r it spreads over about r squared edges, so each carries about one over r squared. The energy is the sum over r of r squared times one over r to the fourth, which is the sum of one over r squared. Finite. A finite-energy flow to infinity means finite resistance, and the walk is transient. The continuum version is the integral of r to the power one minus d, finite exactly when d is at least three.
-DANIEL: So the bird gets lost because three-dimensional space conducts too well.
-NORA: There's room for the current to get away.
+DANIEL: Back to the drunkard and the bird. Why should dimension decide whether you come home?
+NORA: First, turn "coming home" into something you can count. Each time the walker leaves home, it has the same chance of ever coming back, because the walk has no memory and each return is a fresh start. If return isn't certain, the number of visits home is like flipping a coin until the first tails: finite on average. If return is certain, the visits never stop. So the question is whether the expected number of visits home is finite.
+DANIEL: The expected number of visits. That's the Green's function at the origin.
+NORA: Yes, the heat kernel at the origin, added up over all time. Now picture the cloud of places the walker might be. It spreads by the familiar diffusive law: four times the time buys you twice the distance. Your chance of being at home is roughly one share among however many sites the cloud covers. On a line, the cloud covers only a short stretch, the chance fades slowly, and the visits pile up without limit. In the plane, the cloud is a disc whose area grows in step with time, and the chance of being home fades like the terms of the harmonic series.
+DANIEL: Which diverges, but only just.
+NORA: Only just. The drunkard keeps coming home, but the visits accumulate painfully slowly, like a logarithm. In space, the cloud is a ball whose volume outruns time, the chance fades faster, and the total number of visits stays finite.
+DANIEL: Where does the bird's one third come from?
+NORA: In three dimensions you can compute the expected number of visits home, counting the start. It's about one and a half. Since the visits behave like those coin flips, one and a half visits on average means a return chance of about one in three. That's the bird.
+DANIEL: Is this about grids or about dimension? What if he cuts diagonally across blocks?
+NORA: Nothing changes. Any walk in the plane with no drift, steps that aren't too wild, and genuine use of both directions comes home. Local details wash out. What matters is how the room grows far away. Brownian motion has the same dichotomy: in PDE language, the Newtonian potential only decays at infinity from dimension three up.
+DANIEL: Now the resistors.
+NORA: My favourite dictionary in the subject. Build the grid out of wire, with an identical resistor on every edge. Hold one junction at one volt and another at zero, and let the current settle. Kirchhoff's laws say that at every other junction, the voltage is the average of its neighbours' voltages.
+DANIEL: Harmonic again.
+NORA: Harmonic, with the same boundary values as a hitting probability. So the voltage at any junction is exactly the chance that a walker starting there reaches the one-volt point before the zero-volt point. Voltage is probability. And the chance that a walker escapes from home to far away is governed by how easily current flows from home out to infinity. The walk is recurrent exactly when the total resistance to infinity is infinite.
+DANIEL: So the drunkard comes home because the plane is a bad conductor.
+NORA: And you can see it without computing anything. Draw square rings around home, one inside the next, and short out each ring with a perfect conductor, which can only help the current. Now the current must cross from ring to ring through bands of wires in parallel. The number of wires in a band grows only in proportion to the ring's size, so its resistance shrinks only in proportion. The bands are in series, so their resistances add up like the harmonic series again. Infinite. The drunk man comes home.
+DANIEL: And in space?
+NORA: In space the rings become spherical shells, and their area grows like the square of the radius, much faster. Send a current outward and it spreads so thin that the energy it burns on the way to infinity is finite. Finite energy means finite resistance. The bird's world conducts too well. There's room for the current, and the bird, to get away.
+DANIEL: A pretty analogy. Does it buy anything?
+NORA: A lot. Resistance becomes the hidden geometry of the graph. The expected round trip between two points is proportional to the resistance between them. And since adding wires can only lower resistance, you can compare walks on messy graphs by comparing circuits, without solving anything.
 
 ## What equilibrium means
-DANIEL: Let's talk about the long run. My sense is that "equilibrium" gets used for at least three different things.
-NORA: It does. Continuous time makes it cleanest. Replace the transition matrix by a matrix of jump rates. The law evolves by the master equation: the rate of change of the probability at y is the probability flowing in from other states minus the probability flowing out. Gain minus loss.
+DANIEL: Let's talk about the long run. Everyone says "equilibrium", and I suspect they don't all mean the same thing.
+NORA: At least three. It's cleanest in continuous time, where the chain jumps at random moments instead of on a clock. Then the distribution obeys the master equation, which reads like an accountant's ledger: the probability of a state changes by what flows in, minus what flows out. Gain minus loss.
 DANIEL: A conservation law.
-NORA: Exactly. Define the current on each edge, the flow from x to y minus the flow from y to x. The master equation says the time derivative of the law is minus the divergence of the current. Fokker–Planck in conservation form.
-DANIEL: So the three meanings.
-NORA: Stationary: the law doesn't change, which means the current is divergence-free. Detailed balance: the current is zero on every edge. That's thermodynamic equilibrium. In between are nonequilibrium steady states, where the law is constant but probability circulates around cycles.
-DANIEL: An example of the in-between?
-NORA: A walk on a cycle that always steps clockwise. The uniform law is stationary, but there's a steady current around the loop. Run it backwards in time and it goes counterclockwise. Stationary, not reversible.
-DANIEL: And detailed balance is self-adjointness.
-NORA: Yes. Detailed balance with respect to pi says pi of x times P of x y equals pi of y times P of y x. That's exactly the statement that P is self-adjoint on L two of pi, and it's equivalent to the stationary chain looking the same run backwards. For irreducible chains there's also Kolmogorov's criterion: around every cycle, the product of the transition probabilities one way equals the product the other way.
+NORA: Exactly, with a current of probability along every edge. Now the three meanings come apart. Stationary means nothing piles up anywhere: inflow balances outflow at every state. Detailed balance is much stronger: the current is zero along every single edge. That's thermodynamic equilibrium. And in between are steady states where probability circulates around loops.
+DANIEL: Give me a picture of the in-between.
+NORA: A roundabout. Cars enter and leave each stretch at the same rate, so a snapshot looks frozen. But traffic is flowing around the circle the whole time. A walker on a ring who only ever steps clockwise is exactly that. Its long-run distribution is perfectly even, but play the film backwards and it runs counterclockwise. You can tell which way time is going.
+DANIEL: And detailed balance is when you can't tell.
+NORA: Yes. A chain in detailed balance looks the same run forwards or backwards. For a PDE person, the clean translation is that the operator is self-adjoint in the right weighted space. Kolmogorov also gave a lovely test: go around any loop of states, and the odds of going round one way must match the odds the other way.
 DANIEL: That sounds like a curl-free condition.
-NORA: It is one. The log of P of x y over P of y x plays the role of a drift, and Kolmogorov's criterion says it's a gradient, the difference of log pi. For a diffusion with noise root two times a Brownian motion and invariant density pi, reversibility holds exactly when the drift is the gradient of log pi. Add a divergence-free circulation on top, and pi stays invariant, but reversibility is gone.
-DANIEL: Gradient flows on one side, circulation on the other. Here's my skeptical question, though. The chain never stops moving. In what sense is anything at rest?
-NORA: The path never rests. The law does. And there's a classic example of how far apart those are. The Ehrenfest urn. N balls in two urns, and at each step a ball chosen uniformly at random switches urns. Its stationary law is binomial. It's a birth–death chain, and every stationary birth–death chain satisfies detailed balance. So it's reversible.
-DANIEL: No arrow of time in the dynamics.
-NORA: None. Now start with urn one empty. Kac's formula says the expected return time to a state is one over its stationary probability. The empty state has probability two to the minus N. So the expected return time is two to the N. With ten balls, one thousand and twenty-four steps. The balanced state, five and five, comes back in about four steps.
-DANIEL: And with ten to the twenty-three molecules?
-NORA: The return is guaranteed and absurdly far away. That's Kac's resolution of the Zermelo–Boltzmann recurrence paradox. Recurrence is a theorem. Irreversibility is a statement about time scales.
-DANIEL: Does the law always converge to pi?
-NORA: Not without hypotheses, and the counterexample has two states. A chain that always flips. The uniform law is stationary, but if you start in state one, the law alternates forever. That's periodicity. The convergence theorem needs three things: irreducible, aperiodic, positive recurrent. Then from any start, the law converges to pi in total variation.
-DANIEL: And the proof is the two walkers.
-NORA: Doeblin's coupling. Run one copy from your initial law and an independent copy from pi. Aperiodicity is what makes the pair chain irreducible, so the two eventually meet. After they meet, glue them together. The distance to pi is at most the probability they haven't met yet. For the flipping chain started in different states, they never meet. They stay out of phase forever.
-DANIEL: And time averages?
-NORA: The ergodic theorem doesn't need aperiodicity. The flipping chain still spends half its time in each state. And in continuous time, periodicity disappears. Exponential holding times smear it out.
+NORA: It is one. Under detailed balance, the tilt of every jump comes from a potential, the logarithm of the equilibrium probabilities. For diffusions it's the same story. Reversible means the drift points straight downhill on a potential landscape. Add a swirl on top, and you can keep the equilibrium but lose reversibility.
+DANIEL: Gradient flows on one side, circulation on the other. Hold that thought. My skeptical question first. The chain never stops moving. In what sense is anything at rest?
+NORA: The path never rests. The distribution does. And there's a beautiful example of how far apart those are, the Ehrenfest urn. Two urns, some balls between them. At each step you pick a ball at random and move it to the other urn. It's a toy model of gas leaking between two halves of a box, and it's in detailed balance. No arrow of time anywhere in the rules.
+DANIEL: Then where does the arrow of time come from?
+NORA: From waiting times. Kac proved a wonderfully simple fact: the rarer a state is in the long run, the longer the average wait to return to it, in exact proportion. Start with ten balls all in one urn. The average wait to see that again is about a thousand steps. The balanced state, five and five, comes back in about four. Now imagine every molecule of a room full of gas instead of ten balls.
+DANIEL: The return is guaranteed, and absurdly far away.
+NORA: That was Kac's answer to an old objection against Boltzmann, Zermelo's recurrence paradox: a closed system must eventually come back near where it started. It must. Recurrence is a theorem. Irreversibility is a statement about time scales.
+DANIEL: Does the distribution always settle down?
+NORA: Not without hypotheses, and the counterexample is tiny. A switch that flips every second. In the long run it's on half the time, so the even split is its equilibrium. But if you know it started on, you know exactly where it is at every later second. It never settles. That's periodicity.
+DANIEL: And when there are no such traps, why does it settle?
+NORA: One of the most charming proofs in probability, due to Doeblin. Start one walker wherever you like, and a second one already in equilibrium. Let them wander independently until they meet, then tie them together. After that you can't tell them apart, so the distance from equilibrium is at most the chance they haven't met yet. And two flipping switches that start out of step? They never meet. They stay out of phase forever.
+DANIEL: Which is why continuous time never has the problem.
+NORA: Right. Random waiting times smear the rhythm out. A PDE person's intuition is continuous-time intuition, so it never learns to check.
 
-## Gaps, cutoff and seven shuffles
-DANIEL: Now, how fast. I'd expect the PDE answer. A spectral gap, so exponential decay.
-NORA: That's the first answer, and it's right as far as it goes. Take a reversible chain. Its Dirichlet form is one half the sum over pairs x and y of pi of x, times P of x y, times the square of f of x minus f of y: the discrete integral of the squared gradient. The spectral gap, one minus the second eigenvalue, is the minimum over nonconstant f of the Dirichlet form divided by the variance. That's a Poincaré inequality, with the best constant.
-DANIEL: And in continuous time the variance decays like e to the minus two times the gap times t, by the same two lines as for Fokker–Planck. So where's the surprise?
-NORA: Two examples. First, the lazy walk on a cycle of n sites. The eigenfunctions are Fourier modes, and the gap is about pi squared over n squared. It's the heat equation on a circle, whose first mode decays at a rate of order one over n squared. The mixing time is just under a tenth of n squared. Double n and mixing takes four times as long. The distance to equilibrium decays smoothly, like a spreading heat kernel.
-DANIEL: No surprise yet.
-NORA: Second, the hypercube. The states are strings of n bits. At each step, pick a coordinate at random and replace it with a fresh fair bit. The eigenfunctions are characters, and the gap is one over n. So the relaxation time is n.
-DANIEL: So it mixes in time of order n.
-NORA: It doesn't. It mixes at one half n log n, and abruptly. Take a thousand and twenty-four bits. One half n log n is about three thousand five hundred and fifty. The total variation distance first drops below ninety percent at step two thousand three hundred and thirty-seven, and below ten percent at step four thousand nine hundred and sixty-one. The whole drop takes a window of about two and a half n steps.
-DANIEL: Why is the gap wrong?
-NORA: The gap sees only the slowest mode. Here there are n modes all at the slowest rate, one per coordinate. Starting from the all-zeros string, every one of them is excited, and each contributes about e to the minus two t over n to the chi-squared distance. So you need n times e to the minus two t over n to be small. That means t beyond one half n log n.
-DANIEL: And coupling?
-NORA: Coupling gives n log n. Run two copies using the same coordinate and the same random bit. Once a coordinate has been chosen, the copies agree there forever, so they agree everywhere once every coordinate has been touched. That's the coupon collector's time. Off by a factor of two, but it finds the log.
-DANIEL: So the probabilistic argument sees the dimension and the spectral one doesn't.
-NORA: The spectral bounds bracket the truth, loosely. The upper one is about n squared log two, too big, and the lower one is of order n, too small.
-DANIEL: This abrupt drop has a name.
-NORA: Cutoff. A family of chains has cutoff when the distance falls from near one to near zero in a window that's negligible compared with the mixing time. The hypercube has it. Random transpositions of n cards have it, also at one half n log n. And so does the riffle shuffle.
-DANIEL: Seven shuffles.
-NORA: Seven shuffles. The standard model of a riffle shuffle is the Gilbert–Shannon–Reeds shuffle, and Bayer and Diaconis worked out the distance to uniform exactly, in nineteen ninety-two. For fifty-two cards: after five shuffles, total variation zero point nine two. After six, zero point six one. After seven, zero point three three. Then zero point one seven, zero point oh eight five, and zero point oh four three.
-DANIEL: Is seven a theorem or a slogan? A third is a big distance. Seven doesn't give you a random deck.
-NORA: Fair. Seven is where the steep drop ends and the tail begins. Between five and eight shuffles the distance falls from ninety-two percent to seventeen. From seven on, each extra shuffle roughly halves it. Seven is the knee of the curve, not perfection. The asymptotic theorem puts the cutoff at three halves log base two of n shuffles.
-DANIEL: Which for fifty-two cards is about eight and a half.
-NORA: About that. The asymptotics locate the window. The exact numbers show you what it looks like at fifty-two.
-DANIEL: Does the cycle have cutoff?
-NORA: No, and there's a clean test. For reversible chains, cutoff requires the relaxation time to be much smaller than the mixing time. On the cycle both are of order n squared, so there's no cutoff. Diffusion forgets gradually. On the hypercube, many independent directions forget at once, and that's what makes it sudden.
+## Seven shuffles
+DANIEL: Now, how fast. My PDE instinct says there's a spectral gap, the distance to equilibrium decays exponentially, end of story.
+NORA: That's the first answer, and often it's right. The spectral gap is the decay rate of the slowest mode, the last ripple to flatten out. In PDE terms it's the best constant in a Poincaré inequality: a measure of how fast heat spreads. Think of heat on a ring of sites. The slowest mode is one long wave around the ring. Double the ring and it takes four times as long to fade, the diffusive scaling, and the distance to equilibrium drains away smoothly. Here the gap tells the whole story.
+DANIEL: When doesn't it?
+NORA: Picture a row of a thousand coins, all heads. At each step you pick one coin at random and toss it again. Equilibrium is every pattern equally likely. The gap says the slowest mode fades on a time scale of a thousand steps, one per coin. But the row isn't really mixed until around three and a half thousand. And it looks nothing like gentle decay. For the first two thousand steps or so, the distance from randomness hardly moves. Then it falls, fairly abruptly, and the bigger the row, the more abrupt the fall.
+DANIEL: Why does the gap get it wrong?
+NORA: Because the gap sees only the slowest mode. Here there are a thousand modes at the slowest rate, one per coin, and starting from all heads every one of them is excited and has to die down. A coupling shows the same thing. Run two rows of coins with the same choices. Once a coin has been picked, the two rows agree there forever. So they match completely once every coin has been touched. That's the coupon collector's problem: the last few stickers in an album take ages. It overestimates by about a factor of two, but it finds the extra logarithm that the gap misses.
+DANIEL: So the probabilistic argument sees the dimension, and the spectral one doesn't.
+NORA: Exactly. And that sudden drop has a name, cutoff. The distance stays near its maximum, then collapses in a window that's short compared with the whole run. The coins have it. Random swaps of pairs of cards have it. And so does the most famous example of all.
+DANIEL: Shuffling a deck.
+NORA: Shuffling a deck. The standard model of a riffle shuffle is named for Gilbert, Shannon and Reeds. In nineteen ninety-two, Bayer and Diaconis worked out exactly how far a fifty-two card deck is from random after each shuffle, measured by total variation: the largest difference in probability you could detect between your deck and a truly random one. After five shuffles it's still above ninety percent. After six, about sixty. After seven, about a third. After that, each shuffle roughly halves what's left.
+DANIEL: Let me push. A third is a long way from random. Is "seven shuffles" a theorem or a slogan?
+NORA: Fair push. Seven doesn't make the deck random. Seven is the knee of the curve, where the cliff ends and the slow tail begins. And the asymptotic theory for very large decks places the cliff at about eight and a half shuffles for fifty-two cards, not seven. The asymptotics tell you where the cliff is. Only the exact numbers tell you what it looks like for a real deck. They're tabulated in the article.
+DANIEL: Does the ring have a cutoff?
+NORA: No, and there's a clean reason. For a reversible chain to have cutoff, the slowest mode has to fade much faster than the whole mixing time. On the ring those two times are comparable, so it forgets gradually. With the coins, many independent directions forget at once, and that's what makes it sudden.
 
 ## Running the theory backwards
-DANIEL: So far you hand me a chain and I ask for its equilibrium. MCMC flips that.
-NORA: Exactly. Now you're handed the target, pi. Say a Bayesian posterior, known only up to a normalizing constant that's a high-dimensional integral you can't compute. You design a chain whose stationary law is pi, run it, and the ergodic theorem turns one long trajectory into averages.
-DANIEL: How do you design a chain for pi without knowing its normalization?
-NORA: Metropolis–Hastings. From x, propose a point y from some kernel q. Accept it with probability the minimum of one and a ratio: pi of y times q of y x, over pi of x times q of x y. Otherwise stay put. Pi only enters through a ratio, so the normalizing constant cancels.
-DANIEL: Why is pi stationary?
-NORA: Detailed balance, in one line. The flow from x to y is pi of x times q of x y times the acceptance probability. Work it out and it's the minimum of pi of x q of x y and pi of y q of y x. That's symmetric in x and y.
-DANIEL: But detailed balance only buys invariance.
-NORA: Right. You also need irreducibility, so the proposal must reach everywhere pi lives, and aperiodicity, which comes free if proposals are sometimes rejected. And a classic trap: with an asymmetric proposal, drop the Hastings correction, the ratio of the q's, and the chain can still converge. To the wrong law.
-DANIEL: This algorithm came out of physics.
-NORA: Metropolis and coauthors, in nineteen fifty-three, computing an equation of state.
-DANIEL: Here's the practical question. How do I know my chain has converged?
-NORA: You don't. No diagnostic computed from the output can prove convergence. A chain trapped in one mode of a bimodal posterior looks perfectly stationary, and the escape time grows exponentially in the height of the barrier. Running several chains from spread-out starts and comparing them helps, but if every chain is stuck in the same mode, they all agree.
-DANIEL: A bottleneck. The narrow passage between two wells.
-NORA: Yes, and a bottleneck in the state space means a small spectral gap. Bias and variance are also separate questions. The mixing time controls the bias after burn-in. The gap controls the variance of the averages. A Gibbs sampler on a two-dimensional Gaussian with correlation zero point nine nine, updating one coordinate at a time, has an autocorrelation time of about a hundred for the first coordinate. A million steps buy you the precision of about ten thousand independent samples.
-DANIEL: And the diffusion version, the one I care about.
-NORA: Overdamped Langevin. The drift is minus the gradient of U, the noise is root two times a Brownian motion, and the target pi is proportional to e to the minus U. Its generator is self-adjoint in L two of pi, and its Fokker–Planck equation is the Wasserstein gradient flow of relative entropy with respect to pi.
-DANIEL: The continuum version of reversible MCMC. What happens when you discretize it?
-NORA: A cautionary tale. The plain Euler scheme, called ULA, the unadjusted Langevin algorithm, has the wrong stationary law. Target a standard Gaussian with step size one half, and the chain's stationary variance is four thirds, not one. The fix is MALA. Use the Euler step as a proposal, and accept or reject it with Metropolis–Hastings. Now the chain is exactly pi-invariant, and the discretization bias is gone.
-DANIEL: So the scheme is its own Markov chain, with its own equilibrium, and Metropolis corrects it.
-NORA: Which is where we started. A numerical scheme is a Markov chain, and its stationary law isn't the PDE's unless you make it so.
-DANIEL: Let me return to the philosophy. In MCMC, randomness is a tool for computing a deterministic integral. In the heat equation, it's a representation of a deterministic solution. Same thing?
-NORA: I think it's the same thing seen from two ends. An expectation is an integral, and a Markov chain is a recipe for integrals over paths. When the state space is small, you solve the linear system, and the randomness is optional. When it's enormous, like a posterior in a thousand dimensions, you can't write the matrix down, but you can still take one step. Then randomness is how you integrate. Which side you compute on depends on the dimension.
+DANIEL: So far you hand me a chain and I ask where it settles. Markov chain Monte Carlo, MCMC, flips that around.
+NORA: Exactly. Now you're handed the equilibrium and asked to build a chain that settles there. Why? Because it's often a distribution you can describe but can't compute with. A Bayesian posterior, say. You know how plausible any parameter value is compared with any other, but the overall normalizing constant is an integral in a thousand dimensions that nobody can evaluate.
+DANIEL: And the chain gets around the integral how?
+NORA: The recipe goes back to Metropolis and his coauthors in nineteen fifty-three, physicists computing an equation of state. From where you are, propose a random move. If the new point is more probable, go. If it's less probable, go only sometimes, and the less probable it is by comparison, the less often you go. Otherwise stay put. Notice that you only ever compare two points. The unknown constant is shared by both, so it cancels.
+DANIEL: Why does that land on the right distribution?
+NORA: Detailed balance. The rule is rigged so that, in equilibrium, the flow from any point to any other is exactly matched by the flow back. Zero current on every edge. Lopsided proposals need an extra correction, the one Hastings is named for. Forget it, and the chain still converges. To the wrong answer.
+DANIEL: The practical question. How do I know my chain has converged?
+NORA: You don't. No test computed from the output can prove it. Picture a landscape with two deep valleys and a high ridge between them. A chain exploring one valley looks perfectly settled, and the time to cross the ridge grows exponentially with its height. Running several chains from scattered starts helps. But if they're all stuck in the same valley, they agree beautifully and they're all wrong.
+DANIEL: A bottleneck. And a bottleneck should mean a small spectral gap.
+NORA: Exactly. And slow mixing has two costs that people tend to blur: how long you wait before the samples can be trusted, and how much each extra sample is worth. A sampler that moves one coordinate at a time along a long, thin diagonal ridge just inches along. A million steps can be worth about ten thousand independent samples.
+DANIEL: Now the diffusion version, the one I actually care about.
+NORA: Langevin dynamics. Picture a ball rolling downhill through a landscape while being kicked at random. Shape the landscape so its valleys sit where the target probability is high, and the ball's long-run distribution is the target. And here's the thought you were holding. Its Fokker–Planck equation is a gradient flow of relative entropy in the Wasserstein geometry of optimal transport. Sampling, seen this way, is gradient descent on the space of probability measures.
+DANIEL: And when I discretize it?
+NORA: The opening theme comes back. The obvious Euler scheme, the unadjusted Langevin algorithm, is itself a Markov chain with an equilibrium of its own, and it isn't the target. On the standard bell curve, with a step size of one half, its variance comes out a third too large. The fix: use the Euler step only as a proposal, then accept or reject it with the Metropolis rule. Now the chain lands exactly on the target.
+DANIEL: So a numerical scheme is a Markov chain, and its equilibrium isn't the PDE's unless you make it so.
+NORA: Which is where we started.
 
 ## Wrap-up
-DANIEL: Let's land it. Three things to remember.
-NORA: One. P minus the identity is a generator. Hitting probabilities and expected hitting times solve discrete Dirichlet and Poisson problems with a maximum principle, and fair gambler's ruin gives exactly the Brownian answer. On infinite spaces, "minimal solution" is your condition at infinity.
-DANIEL: Two.
-NORA: Equilibrium is about currents. Stationary means divergence-free current. Detailed balance means zero current, and detailed balance is self-adjointness in L two of pi.
-DANIEL: Three.
-NORA: The spectral gap is a Poincaré constant. It gives you the slowest rate, not the mixing time. When many modes are equally slow, as on the hypercube, you pick up a log and a cutoff. Seven shuffles is the knee of that curve.
+DANIEL: Let's land it. If I keep one idea from today?
+NORA: A Markov chain is a heat equation you can compute by hand. A scheme with positive weights is a random walk, a gambler's chances are a steady temperature, and the spectral gap is how fast heat spreads. And the probabilistic language earns its keep with new arguments: stop a walker at the boundary, let two walkers meet, collect every coupon.
+DANIEL: And the hidden assumptions?
+NORA: That's the other lesson. Every surprise today was a hypothesis the continuum quietly carries. A condition at infinity, picked out by the word "smallest". Periodicity, which continuous time never shows you. And dimension, hiding in the constants, so the gap alone misses the cliff.
 DANIEL: And a question to walk away with.
-NORA: For reversible chains, the product condition, relaxation time much smaller than mixing time, is necessary for cutoff. For birth–death chains it's also sufficient. In general it isn't. So what structure actually forces a chain to forget all at once? There are many examples. I don't know a single criterion that covers them all.
-DANIEL: The notes behind this episode are in the Markov chains chapter of the probability tour. The basics note has the dictionary between chains and PDE. Random walks on lattices and graphs has Pólya and the resistors, and the mixing times note has the hypercube and the shuffle numbers. There's also a companion essay, The discrete heat equation, in the Listen tab. Nora, thank you.
-NORA: Thank you, Daniel. And next time you shuffle a deck, count to seven.
+NORA: Cutoff. We know many chains that forget all at once: the coins, random swaps of cards, the riffle shuffle. For reversible chains there's a necessary condition, that the slowest mode fades much faster than the whole mixing time. For chains that only step up or down by one, like the gambler's, that condition is also enough. In general it isn't. So what structure really forces a chain to forget all at once? I don't know a single criterion that covers all the examples.
+DANIEL: The formulas behind today, the gambler's odds, the resistor argument, the shuffle numbers and the Metropolis rule, are in the companion article, The discrete heat equation, in the Listen tab. The notes themselves are in the Markov chains chapter of the probability tour. Nora, thank you.
+NORA: Thank you, Daniel. And next time you shuffle a deck, count to seven. Then maybe add one more.

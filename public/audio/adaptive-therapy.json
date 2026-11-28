@@ -1,39 +1,39 @@
 {
  "id": "adaptive-therapy",
- "hash": "4b9406b936160c49",
- "duration": 1876.11,
+ "hash": "fd7e2e519f2a6b3c",
+ "duration": 1610.56,
  "chapters": [
   {
    "title": "Cold open",
    "start": 0.4
   },
   {
-   "title": "Competitive release",
-   "start": 89.72
+   "title": "The field after the spraying",
+   "start": 72.24
   },
   {
-   "title": "Containment as a theorem",
-   "start": 288.33
+   "title": "The only brake",
+   "start": 306.8
   },
   {
-   "title": "The value function",
-   "start": 691.59
+   "title": "The doctor moves first",
+   "start": 585.93
   },
   {
-   "title": "Two strikes and many drugs",
-   "start": 965.49
+   "title": "Two strikes",
+   "start": 899.22
   },
   {
    "title": "What the trials show",
-   "start": 1209.28
+   "start": 1133.87
   },
   {
-   "title": "Who is optimising what",
-   "start": 1459.3
+   "title": "Optimal for whom",
+   "start": 1381.59
   },
   {
    "title": "Wrap-up",
-   "start": 1771.69
+   "start": 1523.04
   }
  ],
  "engine": "kokoro-v1.0",
@@ -41,5 +41,5 @@
   "af_heart",
   "am_michael"
  ],
- "generated": "2026-11-28T19:19:43Z"
+ "generated": "2026-11-28T22:23:36Z"
 }
