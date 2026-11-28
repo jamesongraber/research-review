@@ -1,0 +1,45 @@
+{
+ "id": "adaptive-therapy",
+ "hash": "4b9406b936160c49",
+ "duration": 1876.11,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Competitive release",
+   "start": 89.72
+  },
+  {
+   "title": "Containment as a theorem",
+   "start": 288.33
+  },
+  {
+   "title": "The value function",
+   "start": 691.59
+  },
+  {
+   "title": "Two strikes and many drugs",
+   "start": 965.49
+  },
+  {
+   "title": "What the trials show",
+   "start": 1209.28
+  },
+  {
+   "title": "Who is optimising what",
+   "start": 1459.3
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1771.69
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "am_michael"
+ ],
+ "generated": "2026-11-28T19:19:43Z"
+}

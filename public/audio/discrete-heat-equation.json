@@ -1,0 +1,45 @@
+{
+ "id": "discrete-heat-equation",
+ "hash": "6fc6020fc487d706",
+ "duration": 1771.99,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "A heat equation you can do by hand",
+   "start": 58.44
+  },
+  {
+   "title": "Harmonic functions and the gambler",
+   "start": 282.18
+  },
+  {
+   "title": "Why the bird gets lost",
+   "start": 590.92
+  },
+  {
+   "title": "What equilibrium means",
+   "start": 835.98
+  },
+  {
+   "title": "Gaps, cutoff and seven shuffles",
+   "start": 1114.01
+  },
+  {
+   "title": "Running the theory backwards",
+   "start": 1394.47
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1667.97
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "am_michael"
+ ],
+ "generated": "2026-11-28T19:40:30Z"
+}

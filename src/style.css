@@ -597,13 +597,23 @@ main:has(.review) {
 }
 
 /* Resume bar: visible while a review session is unfinished */
-.resume-bar {
+/* Fixed stack above the tab bar: the resume bar and/or the mini player. */
+.dock {
   position: fixed;
   left: 12px;
   right: 12px;
   bottom: calc(var(--tabbar) + 10px + env(safe-area-inset-bottom));
   max-width: 696px;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 20;
+}
+.dock.no-tabbar {
+  bottom: calc(10px + env(safe-area-inset-bottom));
+}
+.resume-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -624,7 +634,7 @@ main:has(.review) {
 .resume-bar .go {
   flex: none;
 }
-main.with-resume {
+main.docked-1 {
   padding-bottom: calc(var(--tabbar) + 90px + env(safe-area-inset-bottom));
 }
 
@@ -1101,4 +1111,282 @@ main.slide-prev {
   background: transparent;
   color: var(--muted);
   font-weight: 500;
+}
+
+main.docked-2 {
+  padding-bottom: calc(var(--tabbar) + 160px + env(safe-area-inset-bottom));
+}
+
+/* ---- Listen: episodes and articles ---- */
+.media-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.media-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.media-head {
+  display: block;
+  color: var(--text);
+}
+.media-head .title {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.media-head .subtitle {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+.media-head .meta {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.media-progress,
+.mini-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 10px;
+}
+.media-progress div,
+.mini-progress div {
+  height: 100%;
+  background: var(--accent);
+}
+.media-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+.media-actions .button {
+  min-height: 40px;
+  padding: 0 16px;
+}
+.subscribe {
+  margin-top: 28px;
+  padding: 14px 16px;
+}
+.subscribe h2 {
+  margin-top: 4px;
+}
+.feed-url {
+  display: block;
+  margin: 10px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+/* Episode page */
+.episode .back,
+.article-page .back {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 600;
+}
+.player-card {
+  position: relative;
+  margin: 16px 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.scrubber {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.times {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-now {
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.ctl {
+  min-width: 48px;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ctl.play {
+  min-width: 64px;
+  min-height: 64px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-size: 1.3rem;
+}
+.rate {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chapters {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.chapters li + li {
+  border-top: 1px solid var(--border);
+}
+.chapters button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chapters .t {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5em;
+}
+.chapters li.current button {
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.show-notes {
+  margin: 16px 0;
+}
+.transcript {
+  margin: 24px 0;
+}
+.transcript summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+.transcript .turn.host strong {
+  color: var(--accent);
+}
+.transcript .turn.expert strong {
+  color: var(--right);
+}
+
+/* Article reader: a calmer, bookish column */
+.article-page h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2rem;
+}
+.article-page .lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.essay {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.12rem;
+  line-height: 1.7;
+}
+.essay h2 {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+  font-size: 1.25rem;
+  margin-top: 1.8em;
+}
+
+/* Mini player in the dock */
+.mini-player {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 8px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+.mini-player .mini-progress {
+  grid-column: 1 / -1;
+  margin: 0 -10px 4px -14px;
+  border-radius: 12px 12px 0 0;
+}
+.mini-title {
+  min-width: 0;
+  color: var(--text);
+}
+.mini-title .t {
+  display: block;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mini-title .meta {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.mini-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mini-btn.play {
+  background: var(--accent);
+  color: var(--accent-text);
 }

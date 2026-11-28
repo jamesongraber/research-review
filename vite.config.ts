@@ -33,6 +33,8 @@ export default defineConfig({
       workbox: {
         // KaTeX ships woff/ttf fallbacks too; modern browsers only need woff2.
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        // Audio streams from the network; the feed and audio must never get the app shell instead.
+        navigateFallbackDenylist: [/\/audio\//, /\.xml$/, /\.mp3$/],
         // All notes ship inside the JS bundle (~80 KB per note before gzip, mostly KaTeX markup).
         maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
       },

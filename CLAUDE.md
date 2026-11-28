@@ -18,6 +18,14 @@ The owner is a mathematician (PDEs, mean field games).
 - `scripts/mine-literature.mjs` (+ `.config.json`): `npm run mine` searches arXiv, Europe PMC, OpenAlex and
   Semantic Scholar for new mathematical-oncology papers, skips ones already in a tour or in
   `docs/literature/seen.json`, and writes `docs/literature/inbox-<date>.md` for the `/integrate-literature` skill.
+- **Podcast and articles** (`docs/MEDIA.md`): the show is *Mean Field*, configured in `content/podcast.yaml`.
+  - Episode scripts are two-voice conversations in `content/episodes/<id>.md`; companion essays are in
+    `content/articles/<id>.md`.
+  - `scripts/media.js` parses and validates them and builds the podcast feed (`podcast.xml`, emitted at build).
+  - `npm run audio` renders MP3s into `public/audio/` with local Kokoro TTS (`tools/tts/`; the venv and models
+    are git-ignored and set up per `tools/tts/README.md`).
+  - The app's Listen tab (`src/views/Listen.tsx`, `src/player.ts`) plays episodes and shows articles.
+  - The series plan is `docs/episode-plan.md`; new episodes are made with the `/make-episode` skill.
 - `.github/workflows/deploy.yml`: builds and deploys to GitHub Pages on push to `main`.
 
 ## Commands
@@ -26,6 +34,7 @@ The owner is a mathematician (PDEs, mean field games).
 - `npm run dev`: dev server, reloads when notes change
 - `npm run build`: check, type-check and build to `dist/`
 - `npm run icons`: regenerate PNG icons from `public/favicon.svg`
+- `npm run audio [-- <id>…]`: render podcast audio for new or edited episodes (slow: about real time)
 - `npm run mine [-- --since YYYY-MM-DD --dry-run]`: find new papers for the tour (writes `docs/literature/`)
 
 ## Conventions

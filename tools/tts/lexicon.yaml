@@ -1,0 +1,15 @@
+# Respellings for the TTS only (audio, not transcripts). Keys match whole words, case-sensitively.
+# Add an entry when a name or acronym comes out wrong in an episode.
+MFG: M F G
+MFGs: M F Gs
+PDE: P D E
+PDEs: P D Es
+SDE: S D E
+SDEs: S D Es
+ODE: O D E
+ODEs: O D Es
+HJB: H J B
+MCMC: M C M C
+ESS: E S S
+MTD: M T D
+i.i.d.: I I D

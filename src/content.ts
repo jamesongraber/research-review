@@ -133,3 +133,65 @@ export function papersForNote(noteId: string): TourPaper[] {
 
 /** All review items of a chapter, in stop order. */
 export const chapterItems = (chapter: TourChapter): Item[] => chapter.stops.flatMap((s) => itemsByNote.get(s.note) ?? []);
+
+// ---- Podcast episodes and articles (docs/MEDIA.md) ----
+
+export type TranscriptPart =
+  | { type: 'chapter'; title: string }
+  | { type: 'pause'; seconds: number }
+  | { type: 'turn'; speaker: string; role: string; text: string };
+
+export interface Episode {
+  id: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  notes: string[];
+  article: string;
+  descriptionHtml: string;
+  words: number;
+  transcript: TranscriptPart[];
+  status: 'ready' | 'stale' | 'missing';
+  audio: { url: string; duration: number; bytes: number; chapters: { title: string; start: number }[] } | null;
+}
+
+export interface Article {
+  id: string;
+  title: string;
+  subtitle: string;
+  date: string;
+  notes: string[];
+  episode: string;
+  html: string;
+  words: number;
+}
+
+/** Newest first. */
+export const episodes: Episode[] = data.episodes ?? [];
+export const articles: Article[] = data.articles ?? [];
+export const podcastInfo = data.podcast ?? null;
+export const episodeById = new Map(episodes.map((e) => [e.id, e]));
+export const articleById = new Map(articles.map((a) => [a.id, a]));
+
+/** One entry per topic for the Listen tab: an episode with its article, or a stand-alone article. Newest first. */
+export interface MediaEntry {
+  id: string;
+  date: string;
+  title: string;
+  subtitle: string;
+  episode?: Episode;
+  article?: Article;
+}
+export const mediaEntries: MediaEntry[] = [
+  ...episodes.map((e) => ({
+    id: e.id,
+    date: e.date,
+    title: e.title,
+    subtitle: e.subtitle,
+    episode: e,
+    article: e.article ? articleById.get(e.article) : undefined,
+  })),
+  ...articles
+    .filter((a) => !a.episode || !episodeById.has(a.episode))
+    .map((a) => ({ id: a.id, date: a.date, title: a.title, subtitle: a.subtitle, article: a })),
+].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));

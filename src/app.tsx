@@ -8,6 +8,8 @@ import { Browse } from './views/Browse';
 import { NoteView } from './views/NoteView';
 import { Settings } from './views/Settings';
 import { TourView } from './views/Tour';
+import { ArticleView, EpisodeView, Listen, MiniPlayer } from './views/Listen';
+import { usePlayer } from './player';
 
 export function App() {
   const route = useRoute();
@@ -22,10 +24,21 @@ export function App() {
   else if (page === 'note' && arg) view = <NoteView key={arg} id={arg} section={section} />;
   else if (page === 'tour') view = <TourView id={arg} tab={section} />;
   else if (page === 'settings') view = <Settings />;
+  else if (page === 'listen') view = <Listen />;
+  else if (page === 'episode' && arg) view = <EpisodeView key={arg} id={arg} />;
+  else if (page === 'read' && arg) view = <ArticleView key={arg} id={arg} />;
   else view = <Today />;
 
   const tab =
-    page === 'note' || page === 'browse' ? 'browse' : page === 'tour' ? 'tour' : page === 'settings' ? 'settings' : 'today';
+    page === 'note' || page === 'browse'
+      ? 'browse'
+      : page === 'tour'
+        ? 'tour'
+        : page === 'listen' || page === 'episode' || page === 'read'
+          ? 'listen'
+          : page === 'settings'
+            ? 'settings'
+            : 'today';
   const session = page === 'review' || page === 'today' ? undefined : latestSession();
 
   // On the main pages, swiping moves between the bottom tabs. Notes and reviews register their own
@@ -35,12 +48,21 @@ export function App() {
     const t = TABS[i];
     return t ? { label: t.label, run: () => void (location.hash = t.href) } : undefined;
   };
-  useSwipe(page === 'note' || page === 'review' ? null : { next: toTab(tabIndex + 1), prev: toTab(tabIndex - 1) });
+  const ownSwipe = page === 'note' || page === 'review' || page === 'episode' || page === 'read';
+  useSwipe(ownSwipe ? null : { next: toTab(tabIndex + 1), prev: toTab(tabIndex - 1) });
+  const player = usePlayer();
+  const showMini = !!player.episode && page !== 'review' && page !== 'episode';
+  const docked = (session ? 1 : 0) + (showMini ? 1 : 0);
 
   return (
     <>
-      <main class={session ? 'with-resume' : ''}>{view}</main>
-      {session && <ResumeBar href={sessionHref(session)} left={remaining(session)} label={sessionLabel(session.key)} />}
+      <main class={docked ? `docked-${docked}` : ''}>{view}</main>
+      {docked > 0 && (
+        <div class={`dock ${page === 'review' ? 'no-tabbar' : ''}`}>
+          {session && <ResumeBar href={sessionHref(session)} left={remaining(session)} label={sessionLabel(session.key)} />}
+          {showMini && <MiniPlayer />}
+        </div>
+      )}
       {page !== 'review' && (
         <nav class="tabbar">
           <a href="#/" class={tab === 'today' ? 'active' : ''}>
@@ -48,6 +70,9 @@ export function App() {
           </a>
           <a href="#/tour" class={tab === 'tour' ? 'active' : ''}>
             <span class="icon">⌖</span>Tour
+          </a>
+          <a href="#/listen" class={tab === 'listen' ? 'active' : ''}>
+            <span class="icon">♪</span>Listen
           </a>
           <a href="#/browse" class={tab === 'browse' ? 'active' : ''}>
             <span class="icon">☰</span>Browse

@@ -9,6 +9,7 @@ import { parse as parseYaml } from 'yaml';
 import { Marked } from 'marked';
 import markedKatex from 'marked-katex-extension';
 import { loadTours } from './tours.js';
+import { loadMedia, MEDIA_DIRS } from './media.js';
 
 const marked = new Marked({ gfm: true });
 marked.use(markedKatex({ throwOnError: true, nonStandard: true, output: 'html' }));
@@ -283,7 +284,9 @@ export function loadContent(contentDir) {
   const warnings = [];
   const notes = [];
   const items = [];
-  const files = listMarkdownFiles(contentDir);
+  // Episode scripts and articles live under content/ too but are not study notes (docs/MEDIA.md).
+  const mediaDirs = MEDIA_DIRS.map((d) => join(contentDir, d));
+  const files = listMarkdownFiles(contentDir).filter((f) => !mediaDirs.some((d) => f.startsWith(d)));
 
   for (const file of files) {
     const rel = relative(contentDir, file).replace(/\\/g, '/');
@@ -321,5 +324,17 @@ export function loadContent(contentDir) {
   errors.push(...toursResult.errors);
   warnings.push(...toursResult.warnings);
   const tourFiles = toursResult.tours.map((t) => join(contentDir, 'tours', `${t.id}.yaml`));
-  return { notes, items, subjects, tours: toursResult.tours, errors, warnings, files: [...files, ...tourFiles] };
+  const media = loadMedia(contentDir, new Set(notes.map((n) => n.id)), render);
+  errors.push(...media.errors);
+  warnings.push(...media.warnings);
+  return {
+    notes,
+    items,
+    subjects,
+    tours: toursResult.tours,
+    media,
+    errors,
+    warnings,
+    files: [...files, ...tourFiles, ...media.files],
+  };
 }

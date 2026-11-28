@@ -2,3 +2,5 @@ node_modules/
 dist/
 dev-dist/
 .claude/settings.local.json
+tools/tts/.venv/
+tools/tts/models/

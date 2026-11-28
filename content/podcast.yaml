@@ -1,0 +1,24 @@
+# Podcast feed settings and speakers. Format and style guide: docs/MEDIA.md.
+title: Mean Field
+subtitle: Long conversations about the mathematics underneath economics, biology and machine learning
+description: |
+  A private study podcast generated from the Research Review notes. Daniel, a curious generalist, and Nora,
+  a mathematician who has wandered across probability, PDE, economics and biology, take one idea per episode
+  and follow it down to its foundations. Both voices are synthetic (Kokoro TTS); the characters are fictional.
+author: Research Review
+language: en
+category: Science
+explicit: false
+
+# Speaker keys used in scripts, with their Kokoro voice. Voice list: tools/tts/README.md.
+speakers:
+  DANIEL:
+    name: Daniel
+    role: host
+    voice: am_michael
+    speed: 1.0
+  NORA:
+    name: Nora
+    role: expert
+    voice: af_heart
+    speed: 1.0

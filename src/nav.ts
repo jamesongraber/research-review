@@ -54,6 +54,7 @@ export function noteSequence(noteId: string): NoteSequence | undefined {
 export const TABS = [
   { id: 'today', label: 'Today', href: '#/' },
   { id: 'tour', label: 'Tour', href: '#/tour' },
+  { id: 'listen', label: 'Listen', href: '#/listen' },
   { id: 'browse', label: 'Browse', href: '#/browse' },
   { id: 'settings', label: 'Settings', href: '#/settings' },
 ] as const;
