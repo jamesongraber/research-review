@@ -93,6 +93,27 @@ export function parseScript(body, speakers) {
 
 const wordCount = (text) => (text.match(/\S+/g) ?? []).length;
 
+/** Phrases that mean a formula is being read aloud ("e to the minus t", "P of x y", "the sum over"). */
+const MATH_SPEAK = [
+  /\bto the (?:minus|power|one half|two|three|n|k|d)\b/gi,
+  /\b(?:squared|cubed)\b/gi,
+  /\bsquare root of\b/gi,
+  /\b(?:sum|integral|product) (?:over|from|of)\b/gi,
+  /\b(?:derivative|gradient|laplacian|log|logarithm) of [a-z]\b/gi,
+  /\b[A-Za-z] of [a-z](?: [a-z])?\b(?=[ ,.;?])/g,
+  /\b(?:equals|is equal to) [a-z0-9]/gi,
+  /\b[a-z] (?:plus|minus|times|over) [a-z]\b/gi,
+];
+
+function spokenMath(segments) {
+  const hits = [];
+  for (const s of segments) {
+    if (s.type !== 'speech') continue;
+    for (const re of MATH_SPEAK) for (const m of s.text.matchAll(re)) hits.push(s.text.slice(Math.max(0, m.index - 15), m.index + m[0].length + 10).trim());
+  }
+  return hits;
+}
+
 function applyLexicon(text, lexicon) {
   let out = text;
   for (const [word, say] of Object.entries(lexicon)) {
@@ -185,6 +206,13 @@ export function loadMedia(contentDir, noteIds, render) {
       if (status === 'missing') warnings.push(`${rel}: no audio yet (run "npm run audio")`);
       if (status === 'stale') warnings.push(`${rel}: audio is older than the script (run "npm run audio")`);
       const words = segments.filter((s) => s.type === 'speech').reduce((n, s) => n + wordCount(s.text), 0);
+      const mathSpeak = spokenMath(segments);
+      if (mathSpeak.length > 3) {
+        warnings.push(
+          `${rel}: reads math aloud ${mathSpeak.length} times (e.g. ${mathSpeak.slice(0, 3).map((m) => `"…${m}…"`).join(', ')}). ` +
+            'Episodes should stay conceptual; move formulas to the article (docs/MEDIA.md).',
+        );
+      }
       episodes.push({
         ...base,
         article: meta.article ? String(meta.article) : '',
@@ -212,7 +240,11 @@ export function loadMedia(contentDir, noteIds, render) {
 
   const articleIds = new Set(articles.map((a) => a.id));
   const episodeIds = new Set(episodes.map((e) => e.id));
-  for (const e of episodes) if (e.article && !articleIds.has(e.article)) errors.push(`episodes/${e.id}.md: article "${e.article}" does not exist`);
+  for (const e of episodes) {
+    // Every episode ships with its companion article (docs/MEDIA.md).
+    if (!e.article) errors.push(`episodes/${e.id}.md: needs a companion article ("article:" in the frontmatter)`);
+    else if (!articleIds.has(e.article)) errors.push(`episodes/${e.id}.md: article "${e.article}" does not exist`);
+  }
   for (const a of articles) if (a.episode && !episodeIds.has(a.episode)) errors.push(`articles/${a.id}.md: episode "${a.episode}" does not exist`);
 
   const newestFirst = (a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title);

@@ -2,7 +2,7 @@
 
 The study notes are also turned into **episodes** (audio, a two-voice conversation) and **articles**
 (long-form essays, Substack-style). They are for free time: listening on a walk, reading on the phone.
-Each episode usually has a companion article on the same topic, with the same id.
+Every episode has a companion article (the host's Substack-style post) on the same topic, with the same id.
 
 - Show settings and speakers: `content/podcast.yaml`
 - Episode scripts: `content/episodes/<id>.md`
@@ -11,55 +11,88 @@ Each episode usually has a companion article on the same topic, with the same id
   made by `npm run audio` (local Kokoro TTS, see `tools/tts/`)
 - The build publishes a podcast feed at `<site>/podcast.xml` and shows everything under the **Listen** tab.
 
+## The division of labour: concepts on air, formulas on the page
+
+**Episodes are narrative and conceptual. Articles carry the mathematics.** Nobody remembers a formula they
+heard once on a walk. What sticks from audio is a story, a picture, a surprising fact, a "why". So:
+
+- **Episodes** explain *ideas*: what the object is, why anyone cared, the picture to hold in your head, the
+  surprising consequence, how it connects to things the listener knows, and what is still open. They contain
+  **no formulas, no equations read aloud, and no symbols** ("P of x y", "e to the minus lambda t", "one over the
+  square root of N" are all out). A quantity can be named in words ("the spectral gap", "the mixing time") and
+  described by its behaviour ("it shrinks like the square of the size"), but never written out.
+- **Articles** do the technical work: definitions, formulas, derivations, tables, worked numbers, precise
+  hypotheses. When the episode gestures at something technical, Nora or Daniel says it's in the article
+  ("the actual formula is in the write-up"), at most two or three times per episode.
+
 ## Tone
 
-Long-form, curious and rigorous, in the spirit of deep-dive science podcasts such as *Theories of Everything*:
-- the host pushes on foundations and assumptions ("what is the object here, really?", "is that a theorem or a
-  slogan?", "where does this break?");
-- the conversation follows tangents when they illuminate, makes connections across fields, and isn't afraid
-  of technical depth;
-- every big claim is earned by an example.
+Narrative and curious, in the spirit of long-form science podcasts such as *Theories of Everything*: big
+questions, followed patiently, with room for tangents into foundations and connections across fields. It must
+not imitate any real host: no real names, no catchphrases, no show branding. The characters are original.
 
-It must not imitate any real host: no real names, no catchphrases, no show branding. The characters are
-original.
+- **Tell it as a story.** Each episode has an arc: a puzzle or question at the start, a journey through how
+  people came to understand it (history, wrong turns, the key insight), and a payoff. Use concrete scenes and
+  thought experiments: a gambler at a table, a deck of cards, a tumour on a scan, a firm deciding how much to
+  invest.
+  - Historical anecdotes and attributions are welcome when the notes support them.
+  - When a story is a widely repeated quip of uncertain origin, say so rather than attributing it.
+- **Concepts over computation.** Prefer analogies, pictures and "here's why it has to be true" reasoning.
+  Numbers are fine when they are memorable and few ("seven shuffles", "about a third of the time", "half the
+  usual dose").
+- **The host pushes** on meaning and foundations: "what is the object here, really?", "is that a theorem or a
+  slogan?", "why should I believe that?", "what would it look like if it were false?".
+- **Every big claim is earned** by an example or an intuition, not by a formula.
 
 **The characters** (voices in `content/podcast.yaml`):
 - **DANIEL**, host: a widely read generalist with a mathematician's instincts. He asks the question the
   listener is thinking, then the one behind it. He summarizes, plays devil's advocate, and connects to what the
-  owner already knows: PDE, HJB/Fokker–Planck, mean field games, optimal transport. He talks less than Nora.
-- **NORA**, expert: a mathematician who has worked across probability, PDE, economics and biology. She
-  explains with intuition first, then precision. She gives hypotheses when they matter and admits what isn't known.
+  owner already knows (PDE, mean field games, optimal transport) in conceptual terms. He talks less than Nora.
+- **NORA**, expert: a mathematician who has worked across probability, PDE, economics and biology, and a natural
+  storyteller. She explains with pictures and examples first. She states hypotheses in words when they matter
+  ("this only works if the cells actually compete") and admits what isn't known.
 
-**The listener** is the owner: a research mathematician in PDE and MFG. Don't explain what a PDE, a semigroup or
-a viscosity solution is. Do explain the other field's vocabulary and why its people care.
+**The listener** is the owner: a research mathematician in PDE and MFG, listening in their free time. Don't explain
+what a PDE is. Do explain the other field's ideas and why its people care. Aim for "I now see the idea and would
+know where to look", not "I could reproduce the proof".
 
-## Episode structure (about 25–35 minutes, 3,800–5,200 words)
+## Episode structure (about 22–30 minutes, 3,300–4,500 words)
 
-1. **Cold open** (30–60 s): a surprising claim, puzzle or story from the middle of the episode.
-2. **Intro**: Daniel introduces the show briefly the first time ("This is Mean Field…"), then the topic and
-   why it matters, in one or two lines. No sponsor reads, no "like and subscribe".
-3. **Four to six sections**, each a `## Heading`. The headings become chapter markers in podcast apps.
-4. **Wrap-up**: what to remember (three things at most), an open question, and which notes in the app go deeper.
+1. **Cold open** (30–60 s): a story, puzzle or surprising claim from the middle of the episode.
+2. **Intro**: Daniel introduces the show briefly ("This is Mean Field…"), then the topic and why it matters, in
+   one or two lines. No sponsor reads, no "like and subscribe".
+3. **Four to six sections**, each a `## Heading`. The headings become chapter markers in podcast apps. Each
+   section should move the story forward, not list facts.
+4. **Wrap-up**: the one idea to keep, an open question, and a pointer to the companion article for the math.
 
 ## Writing for the ear
 
-- **No symbols.** Write math the way you would say it at a blackboard: "P minus the identity", "the sum over y of
-  P of x y times h of y", "e to the minus lambda t", "the expected hitting time, which we'll call k of x".
-- Prefer words over formulas. Give at most one short formula per minute, and describe structure instead
-  ("it's a weighted average of the neighbours").
-- The build rejects `$`, `\`, `^`, `_`, `{`, `}` in spoken lines.
-- Short sentences. Name things before using them, and repeat key definitions once.
-- Spell out abbreviations the first time ("mean field games, M F G"). Write numbers as you'd say them
-  ("one over N", "seven shuffles").
+- **No formulas or symbols at all** (see above). The build also rejects `$`, `\`, `^`, `_`, `{`, `}` in spoken
+  lines, but the rule is stricter than what it can check: no spoken-out equations either.
+- Short sentences. Name a concept before using it, and repeat its one-line meaning once later.
+- Spell out abbreviations the first time ("mean field games, M F G"). Write numbers as you'd say them.
 - Use natural speech (interruptions, "right", "wait, say that again") but sparingly. Never write stage
   directions for emotions ("laughs") that a TTS voice would read aloud.
 - Pronunciation fixes for names go in `tools/tts/lexicon.yaml`, not in the script.
 
-## Articles (about 2,000–3,500 words)
+## The companion article (required for every episode, about 2,000–3,000 words)
 
-- An essay with a point of view, not a textbook chapter. Open with a hook, build one argument, and land it.
-- Markdown with KaTeX math, used where it helps; `##` section headings. Same accuracy bar as the notes.
-- End with "Go deeper", linking the source notes: `[title](#/note/<id>)`.
+Every episode ships with an article, written the way a podcaster writes the Substack post that goes out with
+an episode. The build rejects an episode without one.
+
+- **Voice.** Daniel writes it, in the first person, as the show's host ("This week Nora and I…", "I came into this
+  episode thinking…"). It's conversational but substantive, an essay with a point of view, not a transcript or a
+  summary.
+- **Opening.** A hook: the question that made the episode worth doing, or the moment in it that surprised the host.
+- **What the page can do that audio can't.** This is the core of the post:
+  - the derivation, formula or table that was too dense for the ear (KaTeX math);
+  - a worked example with numbers;
+  - the precise statement behind a phrase said loosely on air;
+  - a caveat or simplification flagged honestly ("On the show Nora said X; the precise statement needs Y").
+- **The argument.** One thread the host thinks is the real takeaway, developed further than the episode could.
+- **"In this episode".** A short list of the chapters, with a line on each.
+- **Further reading.** The source notes as `[title](#/note/<id>)`, plus key papers only if the notes cite them.
+- Markdown with KaTeX math and `##` section headings, held to the same accuracy bar as the notes.
 
 ## Accuracy
 

@@ -1,10 +1,10 @@
 # Mean Field: series plan
 
 One episode (with a companion article) per cluster of notes. Produce them in order with `/make-episode`,
-which takes the first `planned` entry, and set each entry to `published` when its audio is committed. When new
+which takes the first `planned` or `needs notes` entry, and set each entry to `published` when its audio is committed. When new
 notes arrive, add them to an existing entry that hasn't been produced yet, or add a new entry.
 
-Status values: `planned`, `published`.
+Status values: `needs notes` (write the study notes first), `planned` (notes exist), `published <date>`.
 
 ## Pilots
 
@@ -12,6 +12,27 @@ Status values: `planned`, `published`.
 |---|---|---|---|
 | discrete-heat-equation | The discrete heat equation (Markov chains) | probability tour, chapter `markov-chains` | published 2026-11-28 |
 | adaptive-therapy | Adaptive therapy and containment | oncology tour, chapter `adaptive-therapy` | published 2026-11-28 |
+
+## From the Research Hub (added 2026-11-28)
+
+Background topics behind the owner's research threads (cards in
+`C:\Users\Jameson_Graber\OneDrive - Baylor University\Documents\My Papers\_Research Hub\threads\`). These are
+learning material around the threads, not the owner's own results. Episodes must not present unpublished work
+from the hub as established.
+
+For `needs notes` entries, `/make-episode` first writes the listed notes (new ids, verified against sources),
+then the episode and article. The note ids are suggestions, and the subject folder is in brackets.
+
+| id | working title | card | notes | status |
+|---|---|---|---|---|
+| which-equilibrium | Which equilibrium? Selection across five literatures | selection | existing: ess-refinements, stochastic-stability, adaptive-learning-e-stability, gradient-play-stability, nash-stability-across-literatures, entropy-solutions-physical-entropy, euler-shock-entropy-selection, discounted-stationary-mfg | planned |
+| alignment-as-a-contract | Alignment as a contract problem | alignecon | new [economics]: principal-agent-moral-hazard (Holmström 1979 informativeness, Holmström–Milgrom linear contracts); relative-performance-and-tournaments (Lazear–Rosen, common shocks, relative performance evaluation); continuous-time-and-mean-field-contracts (Sannikov; many-agent contracts as MFG, e.g. Elie–Mastrolia–Possamaï) | needs notes |
+| ai-control-as-a-game | AI control as a game | aicontrol | new [machine-learning]: ai-control-protocols (trusted and untrusted monitoring, control evaluations, Greenblatt et al.); games-for-ai-control (Griffin et al. 2024). Existing: scalable-oversight-and-ai-control | needs notes |
+| how-opinions-move | How opinions move: consensus, polarization and persuasion | persuasion | new [economics]: degroot-consensus (link markov-chain-basics); bounded-confidence-models (Hegselmann–Krause, Deffuant); kinetic-opinion-models (Toscani's Boltzmann and Fokker–Planck limits); bayesian-persuasion (Kamenica–Gentzkow, concavification) | needs notes |
+| ideas-and-growth | Growth as a mean field game of ideas | lucasmoll | new [economics]: lucas-moll-knowledge-diffusion (the model, its HJB–FP structure, the balanced growth path); idea-search-and-growth (Kortum, Perla–Tonetti, why diffusion gives growth) | needs notes |
+| wealth-tails-and-interest-rate | Why wealth has fat tails, and what that does to interest rates | inequality, wealth | new [economics]: pareto-tails-of-wealth (random growth, Kesten, Gabaix–Lasry–Lions–Moll on the speed of transitions); saving-glut-of-the-rich (Mian–Straub–Sufi). Existing: bewley-huggett-aiyagari, heavy-tailed-and-stable-laws | needs notes |
+| spatial-evolutionary-games | Evolutionary games in space | cprit | new [mathematical-oncology]: spatially-inhomogeneous-evolutionary-games (Ambrosio–Fornasier–Morandotti–Savaré); replicator-diffusion-pdes. Existing: spatial-games-in-tumours, replicator-dynamics | needs notes |
+| damping-that-climbs | Damping that climbs a ladder: indirect stabilization | multilayer | new [mathematics]: kalman-rank-condition (controllability and observability, Hautus test); indirect-stabilization (damping one component of a coupled system, Russell, Alabau-Boussouira); rotating-shallow-water-and-geostrophy (why geostrophic states are not damped) | needs notes |
 
 ## Probability for the PDE analyst (tour `probability-for-pde`)
 
