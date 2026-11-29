@@ -1,0 +1,49 @@
+{
+ "id": "learning-without-rational-expectations",
+ "hash": "5c398dc6fa536712",
+ "duration": 1578.98,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Two clocks",
+   "start": 80.29
+  },
+  {
+   "title": "Perceived and actual",
+   "start": 287.06
+  },
+  {
+   "title": "The clock in the proof",
+   "start": 526.32
+  },
+  {
+   "title": "Beliefs that never settle",
+   "start": 742.11
+  },
+  {
+   "title": "A mean field game that learns",
+   "start": 892.83
+  },
+  {
+   "title": "Monotonicity is not enough",
+   "start": 1096.91
+  },
+  {
+   "title": "Right about what you see",
+   "start": 1265.65
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1484.83
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T21:38:45Z"
+}

@@ -1,0 +1,41 @@
+{
+ "id": "how-opinions-move",
+ "hash": "4b4adc695254bee1",
+ "duration": 1269.76,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "A committee of averagers",
+   "start": 60.19
+  },
+  {
+   "title": "Is the crowd wise?",
+   "start": 278.13
+  },
+  {
+   "title": "Listening only to the near",
+   "start": 466.18
+  },
+  {
+   "title": "A gas of opinions",
+   "start": 693.44
+  },
+  {
+   "title": "Persuading a Bayesian",
+   "start": 917.63
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1156.59
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T22:49:14Z"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "nash-versus-stability",
+ "hash": "ef95db8df540b4dc",
+ "duration": 1532.7,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Two questions about a resting point",
+   "start": 73.36
+  },
+  {
+   "title": "Nash without stability, stability without Nash",
+   "start": 257.14
+  },
+  {
+   "title": "Hills and whirlpools",
+   "start": 476.38
+  },
+  {
+   "title": "The biologists' folk theorem",
+   "start": 727.25
+  },
+  {
+   "title": "Arriving versus staying",
+   "start": 989.97
+  },
+  {
+   "title": "One condition for every dynamic",
+   "start": 1202.25
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1428.06
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T21:57:52Z"
+}

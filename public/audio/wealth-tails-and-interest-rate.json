@@ -1,0 +1,45 @@
+{
+ "id": "wealth-tails-and-interest-rate",
+ "hash": "825488dc814dee36",
+ "duration": 1501.25,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Pareto's straight line",
+   "start": 54.59
+  },
+  {
+   "title": "Growth with a floor",
+   "start": 222.23
+  },
+  {
+   "title": "What the Aiyagari model can't do",
+   "start": 457.05
+  },
+  {
+   "title": "The clock is too slow",
+   "start": 619.53
+  },
+  {
+   "title": "The saving glut of the rich",
+   "start": 966.02
+  },
+  {
+   "title": "When saving is a luxury",
+   "start": 1065.25
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1398.15
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T22:17:29Z"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "ideas-and-growth",
+ "hash": "ee261162e408e851",
+ "duration": 1480.49,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "A society of copiers",
+   "start": 59.41
+  },
+  {
+   "title": "A Boltzmann equation for knowledge",
+   "start": 239.4
+  },
+  {
+   "title": "The ceiling problem",
+   "start": 380.57
+  },
+  {
+   "title": "The best of many draws",
+   "start": 559.84
+  },
+  {
+   "title": "Laggards and thresholds",
+   "start": 760.66
+  },
+  {
+   "title": "A front made of ideas",
+   "start": 938.57
+  },
+  {
+   "title": "The teacher you never paid",
+   "start": 1206.01
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1383.93
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T22:34:30Z"
+}
