@@ -1,0 +1,41 @@
+{
+ "id": "alignment-for-mathematicians",
+ "hash": "0bc2cd6c1fcd328a",
+ "duration": 1430.67,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "The proxy and the optimizer",
+   "start": 74.52
+  },
+  {
+   "title": "What does the model want?",
+   "start": 339.2
+  },
+  {
+   "title": "Narrow training, broad change",
+   "start": 614.39
+  },
+  {
+   "title": "What training finds",
+   "start": 744.81
+  },
+  {
+   "title": "When the student outgrows the teacher",
+   "start": 1047.8
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1294.8
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T14:27:13Z"
+}

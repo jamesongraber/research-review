@@ -1,0 +1,45 @@
+{
+ "id": "mfg-meets-macro",
+ "hash": "8efd4f31dfb4c7d2",
+ "duration": 1700.29,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Two words for one fixed point",
+   "start": 74.02
+  },
+  {
+   "title": "A continuum of worried savers",
+   "start": 380.54
+  },
+  {
+   "title": "The wall at the borrowing limit",
+   "start": 707.69
+  },
+  {
+   "title": "A steady state is a choice",
+   "start": 908.85
+  },
+  {
+   "title": "When the whole economy shakes",
+   "start": 1145.91
+  },
+  {
+   "title": "The monster equation",
+   "start": 1381.71
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1595.83
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T14:11:07Z"
+}

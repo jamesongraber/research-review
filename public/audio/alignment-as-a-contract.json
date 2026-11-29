@@ -1,0 +1,45 @@
+{
+ "id": "alignment-as-a-contract",
+ "hash": "3ab49729e7ab23ec",
+ "duration": 1417.98,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Insurance or incentives",
+   "start": 60.52
+  },
+  {
+   "title": "The contract that thinks like a statistician",
+   "start": 206.03
+  },
+  {
+   "title": "Why real contracts are straight lines",
+   "start": 429.54
+  },
+  {
+   "title": "Tournaments and the weather",
+   "start": 663.24
+  },
+  {
+   "title": "The contract as a control problem",
+   "start": 876.21
+  },
+  {
+   "title": "Is a reward function a contract?",
+   "start": 1080.84
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1337.53
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T14:43:18Z"
+}

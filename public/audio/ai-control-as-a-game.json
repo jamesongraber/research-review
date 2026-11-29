@@ -1,0 +1,45 @@
+{
+ "id": "ai-control-as-a-game",
+ "hash": "044275418baee4e6",
+ "duration": 1404.43,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Good, or safe anyway",
+   "start": 64.9
+  },
+  {
+   "title": "The backdoor game",
+   "start": 228.14
+  },
+  {
+   "title": "Aim the auditor",
+   "start": 421.7
+  },
+  {
+   "title": "Why it's a game",
+   "start": 648.36
+  },
+  {
+   "title": "What the formal game buys",
+   "start": 837.32
+  },
+  {
+   "title": "What's open",
+   "start": 1087.76
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1310.43
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-29T14:59:20Z"
+}

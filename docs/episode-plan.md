@@ -26,8 +26,8 @@ then the episode and article. The note ids are suggestions, and the subject fold
 | id | working title | card | notes | status |
 |---|---|---|---|---|
 | which-equilibrium | Which equilibrium? Selection across five literatures | selection | existing: ess-refinements, stochastic-stability, adaptive-learning-e-stability, gradient-play-stability, nash-stability-across-literatures, entropy-solutions-physical-entropy, euler-shock-entropy-selection, discounted-stationary-mfg | planned |
-| alignment-as-a-contract | Alignment as a contract problem | alignecon | new [economics]: principal-agent-moral-hazard (Holmström 1979 informativeness, Holmström–Milgrom linear contracts); relative-performance-and-tournaments (Lazear–Rosen, common shocks, relative performance evaluation); continuous-time-and-mean-field-contracts (Sannikov; many-agent contracts as MFG, e.g. Elie–Mastrolia–Possamaï) | needs notes |
-| ai-control-as-a-game | AI control as a game | aicontrol | new [machine-learning]: ai-control-protocols (trusted and untrusted monitoring, control evaluations, Greenblatt et al.); games-for-ai-control (Griffin et al. 2024). Existing: scalable-oversight-and-ai-control | needs notes |
+| alignment-as-a-contract | Alignment as a contract problem | alignecon | new [economics]: principal-agent-moral-hazard (Holmström 1979 informativeness, Holmström–Milgrom linear contracts); relative-performance-and-tournaments (Lazear–Rosen, common shocks, relative performance evaluation); continuous-time-and-mean-field-contracts (Sannikov; many-agent contracts as MFG, e.g. Elie–Mastrolia–Possamaï) | published 2026-11-29 |
+| ai-control-as-a-game | AI control as a game | aicontrol | new [machine-learning]: ai-control-protocols (trusted and untrusted monitoring, control evaluations, Greenblatt et al.); games-for-ai-control (Griffin et al. 2024). Existing: scalable-oversight-and-ai-control | published 2026-11-29 |
 | how-opinions-move | How opinions move: consensus, polarization and persuasion | persuasion | new [economics]: degroot-consensus (link markov-chain-basics); bounded-confidence-models (Hegselmann–Krause, Deffuant); kinetic-opinion-models (Toscani's Boltzmann and Fokker–Planck limits); bayesian-persuasion (Kamenica–Gentzkow, concavification) | needs notes |
 | ideas-and-growth | Growth as a mean field game of ideas | lucasmoll | new [economics]: lucas-moll-knowledge-diffusion (the model, its HJB–FP structure, the balanced growth path); idea-search-and-growth (Kortum, Perla–Tonetti, why diffusion gives growth) | needs notes |
 | wealth-tails-and-interest-rate | Why wealth has fat tails, and what that does to interest rates | inequality, wealth | new [economics]: pareto-tails-of-wealth (random growth, Kesten, Gabaix–Lasry–Lions–Moll on the speed of transitions); saving-glut-of-the-rich (Mian–Straub–Sufi). Existing: bewley-huggett-aiyagari, heavy-tailed-and-stable-laws | needs notes |
@@ -70,7 +70,7 @@ then the episode and article. The note ids are suggestions, and the subject fold
 
 | id | working title | notes | status |
 |---|---|---|---|
-| mfg-meets-macro | Mean field games meet macroeconomics | econ-vocabulary-for-mfg, bewley-huggett-aiyagari, master-equation-and-rational-expectations, infinite-horizon-vs-steady-state | planned |
+| mfg-meets-macro | Mean field games meet macroeconomics | econ-vocabulary-for-mfg, bewley-huggett-aiyagari, master-equation-and-rational-expectations, infinite-horizon-vs-steady-state | published 2026-11-29 |
 | learning-without-rational-expectations | Learning without rational expectations | learning-without-replays, adaptive-learning-e-stability, moll-ryzhik-learning-mfg, discounted-stationary-mfg | planned |
 | nash-versus-stability | Nash versus stability across three literatures | gradient-play-stability, nash-stability-across-literatures | planned |
 
@@ -82,7 +82,7 @@ then the episode and article. The note ids are suggestions, and the subject fold
 | transformers-as-particles | Transformers as interacting particles | attention-query-key-value, transformer-token-lanes, transformer-mckean-vlasov-model, attention-gradient-flow-energy, attention-clustering-theorems, transformer-positional-encoding-pde | planned |
 | training-as-control | Training a transformer as mean-field control | adjoint-backpropagation, transformer-head-measure, transformer-training-as-control, transformer-hjb-wasserstein | planned |
 | how-llms-are-made | How large language models are made | llm-pretraining-and-scaling-laws, rlhf-and-rlaif, reasoning-models-and-test-time-compute, score-based-diffusion | planned |
-| alignment-for-mathematicians | Alignment for mathematicians | reward-incentives-and-agency, scalable-oversight-and-ai-control, singular-learning-theory | planned |
+| alignment-for-mathematicians | Alignment for mathematicians | reward-incentives-and-agency, scalable-oversight-and-ai-control, singular-learning-theory | published 2026-11-29 |
 
 ## Mathematics, biology, philosophy
 
