@@ -46,7 +46,7 @@ i.e. the payoff Jacobian is negative semidefinite on the tangent space of the si
 
 ### In mean field games
 
-Lasry–Lions monotonicity is the mean-field counterpart of Rosen's condition and plays the same role: uniqueness, plus convergence of learning schemes such as fictitious play (Cardaliaguet–Hadikhanloo, *ESAIM COCV* 2017) and online mirror descent (Pérolat et al.). Potential MFGs are the $A = 0$ (symmetric) case. What has no good mean-field theory yet, as far as the chat knew, is the failure mode: an MFG equilibrium that is a legitimate equilibrium but repels the natural learning flow. That is the stable-vs-Nash gap on Wasserstein space.
+Lasry–Lions monotonicity is the mean-field counterpart of Rosen's condition and plays the same role: uniqueness, plus convergence of learning schemes such as fictitious play and online mirror descent (Hadikhanloo 2017 for monotone anonymous games; Pérolat et al.). The first fictitious-play result in MFG, Cardaliaguet–Hadikhanloo (*ESAIM COCV* 2017), assumes a potential structure rather than monotonicity. Potential MFGs are the $A = 0$ (symmetric) case. What has no good mean-field theory yet, as far as the chat knew, is the failure mode: an MFG equilibrium that is a legitimate equilibrium but repels the natural learning flow. That is the stable-vs-Nash gap on Wasserstein space.
 
 ## Cards
 
