@@ -15,7 +15,7 @@ speakers:
   DANIEL:
     name: Daniel
     role: host
-    voice: am_michael
+    voice: bm_george
     speed: 1.0
   NORA:
     name: Nora

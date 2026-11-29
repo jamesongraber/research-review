@@ -1,7 +1,7 @@
 {
  "id": "adaptive-therapy",
- "hash": "fd7e2e519f2a6b3c",
- "duration": 1610.56,
+ "hash": "9a11d743d2682d7e",
+ "duration": 1618.32,
  "chapters": [
   {
    "title": "Cold open",
@@ -9,37 +9,37 @@
   },
   {
    "title": "The field after the spraying",
-   "start": 72.24
+   "start": 73.74
   },
   {
    "title": "The only brake",
-   "start": 306.8
+   "start": 308.63
   },
   {
    "title": "The doctor moves first",
-   "start": 585.93
+   "start": 589.76
   },
   {
    "title": "Two strikes",
-   "start": 899.22
+   "start": 904.09
   },
   {
    "title": "What the trials show",
-   "start": 1133.87
+   "start": 1140.86
   },
   {
    "title": "Optimal for whom",
-   "start": 1381.59
+   "start": 1390.28
   },
   {
    "title": "Wrap-up",
-   "start": 1523.04
+   "start": 1531.47
   }
  ],
  "engine": "kokoro-v1.0",
  "voices": [
   "af_heart",
-  "am_michael"
+  "bm_george"
  ],
- "generated": "2026-11-28T22:23:36Z"
+ "generated": "2026-11-29T02:07:42Z"
 }

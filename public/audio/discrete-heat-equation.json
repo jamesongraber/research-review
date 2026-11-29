@@ -1,7 +1,7 @@
 {
  "id": "discrete-heat-equation",
- "hash": "0b65e3f4adcbe344",
- "duration": 1582.86,
+ "hash": "794d8ceca2d7eb1f",
+ "duration": 1590.19,
  "chapters": [
   {
    "title": "Cold open",
@@ -9,37 +9,37 @@
   },
   {
    "title": "The random walk hiding in the heat equation",
-   "start": 68.84
+   "start": 69.34
   },
   {
    "title": "The gambler's luck is a temperature",
-   "start": 281.53
+   "start": 280.94
   },
   {
    "title": "Why the bird gets lost",
-   "start": 553.17
+   "start": 555.4
   },
   {
    "title": "What equilibrium means",
-   "start": 808.89
+   "start": 813.41
   },
   {
    "title": "Seven shuffles",
-   "start": 1072.84
+   "start": 1079.13
   },
   {
    "title": "Running the theory backwards",
-   "start": 1279.95
+   "start": 1286.63
   },
   {
    "title": "Wrap-up",
-   "start": 1482.43
+   "start": 1490.12
   }
  ],
  "engine": "kokoro-v1.0",
  "voices": [
   "af_heart",
-  "am_michael"
+  "bm_george"
  ],
- "generated": "2026-11-28T22:41:54Z"
+ "generated": "2026-11-29T02:25:50Z"
 }
