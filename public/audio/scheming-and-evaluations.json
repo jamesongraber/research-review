@@ -1,0 +1,45 @@
+{
+ "id": "scheming-and-evaluations",
+ "hash": "e28a6d1f0c24e70a",
+ "duration": 1409.13,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Two corners of a grid",
+   "start": 67.76
+  },
+  {
+   "title": "Counting schemers",
+   "start": 260.05
+  },
+  {
+   "title": "Model organisms",
+   "start": 439.77
+  },
+  {
+   "title": "Scheming in context",
+   "start": 669.69
+  },
+  {
+   "title": "What a clean test is worth",
+   "start": 891.85
+  },
+  {
+   "title": "If, then",
+   "start": 1121.23
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1311.5
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-30T02:50:00Z"
+}

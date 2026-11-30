@@ -1,0 +1,41 @@
+{
+ "id": "racing-to-the-precipice",
+ "hash": "7b7d84655dd4be75",
+ "duration": 1290.53,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "A race with a cliff at the end",
+   "start": 45.74
+  },
+  {
+   "title": "How safety drains away",
+   "start": 230.02
+  },
+  {
+   "title": "The curse of knowing",
+   "start": 403.06
+  },
+  {
+   "title": "Dilemma or stag hunt",
+   "start": 602.97
+  },
+  {
+   "title": "Trust, but check",
+   "start": 832.53
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1139.13
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-30T03:19:51Z"
+}

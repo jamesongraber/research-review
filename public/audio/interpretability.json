@@ -1,0 +1,45 @@
+{
+ "id": "interpretability",
+ "hash": "860a0533fc2e2904",
+ "duration": 1499.96,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "Neurons that mean too much",
+   "start": 58.86
+  },
+  {
+   "title": "More ideas than dimensions",
+   "start": 297.76
+  },
+  {
+   "title": "A dictionary for the residual stream",
+   "start": 572.43
+  },
+  {
+   "title": "How a model copies",
+   "start": 783.19
+  },
+  {
+   "title": "Cutting wires",
+   "start": 986.66
+  },
+  {
+   "title": "Tracing a thought",
+   "start": 1204.63
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1372.95
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-11-30T03:06:05Z"
+}

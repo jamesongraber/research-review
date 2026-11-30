@@ -34,6 +34,16 @@ then the episode and article. The note ids are suggestions, and the subject fold
 | spatial-evolutionary-games | Evolutionary games in space | cprit | new [mathematical-oncology]: spatially-inhomogeneous-evolutionary-games (Ambrosio–Fornasier–Morandotti–Savaré); replicator-diffusion-pdes. Existing: spatial-games-in-tumours, replicator-dynamics | needs notes |
 | damping-that-climbs | Damping that climbs a ladder: indirect stabilization | multilayer | new [mathematics]: kalman-rank-condition (controllability and observability, Hautus test); indirect-stabilization (damping one component of a coupled system, Russell, Alabau-Boussouira); rotating-shallow-water-and-geostrophy (why geostrophic states are not damped) | needs notes |
 
+## AI safety (added 2026-11-29)
+
+Follow-ons to `alignment-as-a-contract`, `ai-control-as-a-game` and `alignment-for-mathematicians`.
+
+| id | working title | notes | status |
+|---|---|---|---|
+| interpretability | Opening the black box: mechanistic interpretability | new [machine-learning]: features-and-superposition, circuits-and-probing | published 2026-11-29 |
+| scheming-and-evaluations | Testing a system that might be testing you | new [machine-learning]: deceptive-alignment-and-scheming, dangerous-capability-evaluations | published 2026-11-29 |
+| racing-to-the-precipice | Racing to the precipice: the game theory of AI development | new [game-theory]: ai-race-models, commitment-and-verification-in-ai-governance | published 2026-11-29 |
+
 ## Probability for the PDE analyst (tour `probability-for-pde`)
 
 | id | working title | notes | status |
