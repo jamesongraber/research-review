@@ -1,0 +1,45 @@
+{
+ "id": "which-equilibrium",
+ "hash": "f166fe8c0fbb36a7",
+ "duration": 1350.91,
+ "chapters": [
+  {
+   "title": "Cold open",
+   "start": 0.4
+  },
+  {
+   "title": "The unfinished model",
+   "start": 76.24
+  },
+  {
+   "title": "Trembling hands",
+   "start": 191.63
+  },
+  {
+   "title": "The long run belongs to the hare",
+   "start": 387.21
+  },
+  {
+   "title": "A jump and its reverse",
+   "start": 672.5
+  },
+  {
+   "title": "Can anyone learn it?",
+   "start": 911.77
+  },
+  {
+   "title": "Do the principles agree?",
+   "start": 1125.1
+  },
+  {
+   "title": "Wrap-up",
+   "start": 1245.53
+  }
+ ],
+ "engine": "kokoro-v1.0",
+ "voices": [
+  "af_heart",
+  "bm_george"
+ ],
+ "generated": "2026-12-07T13:51:55Z"
+}
